@@ -1,10 +1,4 @@
-// =====================================================================
-// About "Publications, Tools & Contributions" — Figma "About NIYOM › 07 —
-// Publications, Tools & Contributions" (290:4960, 1920 wide). No mobile About
-// frame in Figma: on mobile each table row stacks (Home mobile patterns).
-// Desktop columns: Type 260 · Title 760 · Venue (rest) · Download, 40px gaps.
-// Markup: components/About/work.php
-// =====================================================================
+
 
 $work-muted: rgba(11, 58, 83, 0.7); // Figma venue / download text (#0B3A53 at 70%).
 
@@ -49,7 +43,11 @@ $work-muted: rgba(11, 58, 83, 0.7); // Figma venue / download text (#0B3A53 at 7
     // The table owns the columns; rows use subgrid so every cell lines up
     // (header included), whatever the width of each Download link.
     // Title stops at 760px; venue keeps at least 200px.
+    // position: relative keeps the absolutely positioned .about-work-sr
+    // inside the table (otherwise it escapes the mobile scroll box and
+    // widens the page).
     .about-work-table {
+        position: relative;
         display: grid;
         grid-template-columns: 260px minmax(0, 760px) minmax(200px, 1fr) auto;
         column-gap: 40px;
@@ -133,6 +131,19 @@ $work-muted: rgba(11, 58, 83, 0.7); // Figma venue / download text (#0B3A53 at 7
         &:focus-visible {
             outline: 2px solid var(--color-teal);
             outline-offset: 2px;
+        }
+
+        // No file yet: same look, no hover.
+        &.is-disabled {
+            cursor: default;
+
+            &:hover {
+                color: $work-muted;
+            }
+
+            &:hover .about-work-download-label {
+                text-decoration-color: transparent;
+            }
         }
     }
 
@@ -243,33 +254,30 @@ $work-muted: rgba(11, 58, 83, 0.7); // Figma venue / download text (#0B3A53 at 7
             letter-spacing: 0.52px;
         }
 
+        // Table keeps its columns and scrolls sideways, edge to edge
+        // (bleeds into the 16px side padding).
         .about-work-table {
-            display: flex;
-            flex-direction: column;
-        }
+            grid-template-columns: 160px 280px 160px max-content;
+            column-gap: 24px;
+            width: calc(100% + 32px);
+            margin: 0 -16px;
+            padding: 0 16px;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
 
-        // Header row hidden (two classes beat the .about-work-row display below).
-        .about-work-row.about-work-row--head {
-            display: none;
+            &::-webkit-scrollbar {
+                display: none;
+            }
         }
 
         .about-work-row {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 8px;
             padding: 20px 0;
-        }
 
-        // First visible row: no divider above it (the header row is hidden).
-        .about-work-row:first-child,
-        .about-work-row--head + .about-work-row {
-            border-top: 0;
-            padding-top: 0;
-        }
-
-        .about-work-cell.is-empty {
-            display: none;
+            &--head {
+                padding: 0 0 12px;
+            }
         }
 
         // Figma mobile titles: Inter Medium 18.
@@ -283,10 +291,6 @@ $work-muted: rgba(11, 58, 83, 0.7); // Figma venue / download text (#0B3A53 at 7
         // Figma "Mobile/Body/S": Inter 14 / 140%.
         .about-work-row:not(.about-work-row--head) .about-work-cell--venue {
             font-size: 14px;
-        }
-
-        .about-work-cell--action {
-            margin-top: 4px;
         }
 
         .about-work-download {

@@ -632,7 +632,7 @@
 
     // Below 1600 three columns get too narrow: the "Related service" box
     // moves under the article; "On this page" stays sticky on the left.
-    // (Offsets match _single-author.scss.)
+    // (Offsets match single-author.scss.)
     @media (max-width: 1600px) {
         --article-aside: 240px;
         --article-gap: 80px;

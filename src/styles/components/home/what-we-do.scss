@@ -1,17 +1,4 @@
-// =====================================================================
-// Home › What We Do — Figma "Home — Desktop › Content" (206:2914) and
-// "Home — Mobile 360 › Three Disciplines" (276:1813, Accordion).
-// Markup: components/Home/what-we-do.php · JS: src/scripts/components/home-what-we-do.js
-//
-// Desktop/tablet: sticky stacking cards. Every card sticks just under the
-// sticky site header (--wwd-top); later cards come later in the DOM, so
-// each one slides up over the one before. The list ends after the last
-// card, so the whole stack then scrolls away and the page continues.
-// JS only adds polish (covered cards shrink/dim slightly, via --wwd-cover)
-// and turns stacking off if a card is taller than the viewport.
-//
-// Mobile (≤ 768px): image on top, label + title, text + link fold open.
-// =====================================================================
+
 
 $wwd-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 

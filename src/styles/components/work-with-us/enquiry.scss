@@ -1,0 +1,811 @@
+// =====================================================================
+// Work With Us › Project enquiry — Figma "03 — Project Enquiry" (305:9674,
+// 1920 wide): warm off-white, 140/120 padding, white form panel (56px
+// padding, 48px gaps) + 520px "It helps to have" box, 48px apart.
+// No mobile frame in Figma: mobile follows the Home contact form (278:2702).
+// Markup: components/WorkWithUs/enquiry.php
+// Form:   Contact Form 7 "Work With Us – Enquiry" (classes wwu-form,
+//         wwu-group, wwu-field, wwu-chips, wwu-upload, wwu-consent …);
+//         CF7 output is styled here, scoped to the section.
+// =====================================================================
+
+// Icons as data URIs (Figma arrow-down 20, checkbox tick, upload file 32
+// and the button arrows).
+$wwu-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 4.16667V15.8333M15.8333 10L10 15.8333L4.16667 10' stroke='%230B3A53' stroke-opacity='0.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$wwu-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4.36364 8.72727L6.54545 10.9091L11.6364 5.81818' stroke='%23087A80' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$wwu-upload-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none' stroke='%23087A80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 28H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h12l7 7v16a1 1 0 0 1-1 1Z'/%3E%3Cpath d='M19 4v7h7M13 18l3-3 3 3M16 23v-8'/%3E%3C/svg%3E");
+$wwu-arrow-lg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28.75' height='11.0459' viewBox='0 0 28.75 11.0459'%3E%3Cpath d='M0 5.52297V6.27297H28V5.52297V4.77297H0V5.52297ZM28.5303 6.0533C28.8232 5.76041 28.8232 5.28553 28.5303 4.99264L23.7574 0.21967C23.4645 -0.0732231 22.9896 -0.0732231 22.6967 0.21967C22.4038 0.512564 22.4038 0.987437 22.6967 1.28033L26.9393 5.52297L22.6967 9.76561C22.4038 10.0585 22.4038 10.5334 22.6967 10.8263C22.9896 11.1192 23.4645 11.1192 23.7574 10.8263L28.5303 6.0533Z'/%3E%3C/svg%3E");
+$wwu-arrow-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16.75' height='11.0459' viewBox='0 0 16.75 11.0459'%3E%3Cpath d='M0 5.52297V6.27297H16V5.52297V4.77297H0V5.52297ZM16.5303 6.0533C16.8232 5.76041 16.8232 5.28553 16.5303 4.99264L11.7574 0.21967C11.4645 -0.0732231 10.9896 -0.0732231 10.6967 0.21967C10.4038 0.512564 10.4038 0.987437 10.6967 1.28033L14.9393 5.52297L10.6967 9.76561C10.4038 10.0585 10.4038 10.5334 10.6967 10.8263C10.9896 11.1192 11.4645 11.1192 11.7574 10.8263L16.5303 6.0533Z'/%3E%3C/svg%3E");
+
+.wwu-enquiry {
+    background: var(--color-subtle-bg);
+    scroll-margin-top: var(--header-height);
+
+    .wwu-enquiry-inner {
+        display: flex;
+        align-items: flex-start;
+        gap: 48px;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 140px var(--container-padding);
+    }
+
+    // ---------- Form panel ----------
+
+    .wwu-enquiry-panel {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        gap: 48px;
+        min-width: 0;
+        padding: 56px;
+        background: var(--color-white);
+    }
+
+    .wwu-enquiry-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    // Labels/L — JetBrains Mono Medium 14 / 100%, Dark 60.
+    .wwu-enquiry-eyebrow {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0;
+    }
+
+    // H3 — Inter 42 / 120% / -2%.
+    .wwu-enquiry-heading {
+        margin: 0;
+        color: var(--color-heading);
+    }
+
+    // Body/M — 16 / 140%, Deep Ink 65%.
+    .wwu-enquiry-text {
+        font-size: 16px;
+        line-height: 1.4;
+        color: rgba(11, 58, 83, 0.65);
+    }
+
+    // Safety notice: Mist box, 2px teal rule on the left, "i" mark.
+    .wwu-enquiry-notice {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 24px;
+        border-left: 2px solid var(--color-primary);
+        background: var(--color-mist);
+    }
+
+    .wwu-enquiry-notice-mark {
+        flex-shrink: 0;
+        width: 8px;
+        padding-top: 2px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.2;
+        letter-spacing: 0.12px;
+        text-transform: uppercase;
+        color: var(--color-primary);
+    }
+
+    .wwu-enquiry-notice-text {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-ink);
+    }
+
+    // ---------- Sidebar: "It helps to have" ----------
+
+    .wwu-enquiry-aside {
+        flex: 0 0 520px;
+        min-width: 0;
+    }
+
+    .wwu-enquiry-guide {
+        padding: 36px 36px 24px;
+        background: var(--color-white);
+    }
+
+    // Labels/S — JetBrains Mono 12 / 120% / 1%, teal.
+    .wwu-enquiry-guide-label {
+        @extend .label-small;
+        margin: 0;
+        color: var(--color-primary);
+    }
+
+    // Lead Text — Inter 24 / 120% / -2%.
+    .wwu-enquiry-guide-heading {
+        @extend .lead-text;
+        margin: 0;
+        color: var(--color-heading);
+    }
+
+    .wwu-enquiry-guide-list {
+        margin: 0;
+        padding: 12px 0 0;
+        list-style: none;
+    }
+
+    .wwu-enquiry-guide-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 0;
+        border-top: 1px solid rgba(11, 58, 83, 0.15);
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-ink);
+    }
+
+    .wwu-enquiry-guide-arrow {
+        flex-shrink: 0;
+        color: var(--color-primary);
+    }
+
+    .wwu-enquiry-guide-text {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    // =================================================================
+    // Contact Form 7 output
+    // =================================================================
+
+    .wpcf7 form {
+        margin: 0;
+    }
+
+    .wwu-form {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+    }
+
+    // Numbered group: legend "01 — About you", rows 28px apart.
+    // A floated legend becomes a normal flex item (no fieldset notch).
+    .wwu-group {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .wwu-group--confirm {
+        gap: 20px;
+    }
+
+    // Labels/S — JetBrains Mono 12 / 120% / 1%, teal.
+    .wwu-group-title {
+        @extend .label-small;
+        float: left;
+        width: 100%;
+        padding: 0;
+        color: var(--color-primary);
+    }
+
+    .wwu-row {
+        display: flex;
+        gap: 32px;
+
+        > .wwu-field {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+    }
+
+    .wwu-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .wwu-field--choices {
+        gap: 12px;
+    }
+
+    .wwu-field--upload {
+        padding: 3px 0;
+    }
+
+    // Body/S — Inter Medium 14 / 160%, Deep Ink.
+    .wwu-field-label {
+        display: block;
+        float: left;
+        width: 100%;
+        padding: 0;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--color-ink);
+    }
+
+    label.wwu-field-label {
+        cursor: pointer;
+    }
+
+    // Help line under the research question: 14 / 160%, Deep Ink 55%.
+    .wwu-field-hint {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: rgba(11, 58, 83, 0.55);
+    }
+
+    .wpcf7-form-control-wrap {
+        display: block;
+        position: relative;
+    }
+
+    // Underline-only control: 50px tall, 16px text (DESIGN.md §5).
+    .wwu-field-control {
+        display: block;
+        width: 100%;
+        height: 50px;
+        padding: 14px 0;
+        border: 0;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+        background: transparent;
+        font-family: var(--font-body);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        color: var(--color-ink);
+        appearance: none;
+        transition: border-color var(--transition);
+
+        &::placeholder {
+            color: var(--color-muted);
+            opacity: 0.8;
+        }
+
+        &:hover {
+            border-bottom-color: rgba(11, 58, 83, 0.3);
+        }
+
+        &:focus {
+            outline: none;
+            border-bottom-color: var(--color-primary);
+        }
+
+        &:focus-visible {
+            box-shadow: 0 1px 0 0 var(--color-primary);
+        }
+
+        &:-webkit-autofill {
+            -webkit-box-shadow: 0 0 0 100px var(--color-white) inset;
+            -webkit-text-fill-color: var(--color-ink);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        &.wpcf7-not-valid {
+            border-bottom-color: var(--color-error);
+        }
+    }
+
+    // Select: chevron at right, placeholder colour until a choice is made.
+    select.wwu-field-control {
+        padding-right: 36px;
+        background: $wwu-select-arrow no-repeat right 0 center / 20px 20px;
+        cursor: pointer;
+
+        &:has(option[value=""]:checked) {
+            color: rgba(11, 58, 83, 0.48);
+        }
+
+        option {
+            color: var(--color-ink);
+        }
+    }
+
+    textarea.wwu-field-control {
+        height: 136px;
+        min-height: 80px;
+        padding-right: 18px;
+        resize: none; // Figma shows no resize handle.
+    }
+
+    // ---------- Choice chips (CF7 checkbox / radio) ----------
+
+    .wwu-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .wwu-chips .wpcf7-list-item {
+        display: block;
+        margin: 0;
+    }
+
+    .wwu-chips label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 20px 14px 18px;
+        border: 1px solid rgba(11, 58, 83, 0.15);
+        background: var(--color-white);
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-ink);
+        cursor: pointer;
+        transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+
+        &:hover {
+            border-color: rgba(11, 58, 83, 0.35);
+        }
+
+        &:has(input:checked) {
+            border-color: var(--color-primary);
+            background: var(--color-mist);
+            color: var(--color-primary);
+        }
+
+        &:has(input:focus-visible) {
+            box-shadow: var(--focus-ring);
+        }
+    }
+
+    .wwu-chips.wpcf7-not-valid label {
+        border-color: var(--color-error);
+    }
+
+    // Square box / round dot, drawn in CSS (Figma 16px, 1.2px border).
+    .wwu-chips input,
+    input.wwu-consent {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        border: 1.2px solid rgba(11, 58, 83, 0.4);
+        border-radius: 0;
+        background: transparent no-repeat center / 100% 100%;
+        background-origin: border-box;
+        appearance: none;
+        cursor: pointer;
+
+        &:focus {
+            outline: none;
+        }
+
+        &:checked {
+            border: 1.5px solid var(--color-primary);
+            border-radius: 1px;
+            background-image: $wwu-tick;
+        }
+    }
+
+    .wwu-chips input[type="radio"] {
+        border-radius: 50%;
+
+        &:checked {
+            border-width: 1.2px;
+            border-radius: 50%;
+            background: var(--color-primary);
+        }
+    }
+
+    // ---------- Consents (CF7 acceptance) ----------
+
+    .wpcf7-acceptance .wpcf7-list-item {
+        display: block;
+        margin: 0;
+    }
+
+    .wpcf7-acceptance label {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-ink);
+        cursor: pointer;
+
+        &:has(input:focus-visible) input {
+            box-shadow: var(--focus-ring);
+        }
+    }
+
+    input.wwu-consent {
+        width: 18px;
+        height: 18px;
+    }
+
+    .wpcf7-acceptance .wpcf7-list-item-label {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .wpcf7-acceptance.wpcf7-not-valid input {
+        border-color: var(--color-error);
+    }
+
+    // ---------- File upload: bordered drop box ----------
+
+    // The real file input covers the whole box (invisible), so a click
+    // opens the file picker and a dropped file lands in it.
+    .wwu-upload {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 16px 24px;
+        border: 1px solid var(--color-border);
+        background: var(--color-white);
+        transition: border-color var(--transition), background-color var(--transition);
+
+        &:hover,
+        &.is-dragover {
+            border-color: var(--color-primary);
+        }
+
+        &.is-dragover {
+            background: var(--color-mist);
+        }
+
+        &:has(.wwu-upload-input:focus-visible) {
+            box-shadow: var(--focus-ring);
+        }
+
+        &:has(.wpcf7-not-valid) {
+            border-color: var(--color-error);
+        }
+
+        // Wrap sits in the flow only for its error message.
+        .wpcf7-form-control-wrap {
+            position: static;
+        }
+    }
+
+    .wwu-upload-input {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .wwu-upload-action {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .wwu-upload-icon {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        background: $wwu-upload-icon no-repeat center / 32px 32px;
+    }
+
+    // Actions/Link — Inter 16 / 140%, underlined.
+    .wwu-upload-text {
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-ink);
+        text-decoration: underline;
+        text-underline-position: from-font;
+    }
+
+    // Chosen file name (filled in by work-with-us.js).
+    .wwu-upload-name {
+        display: block;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--color-primary);
+        overflow-wrap: anywhere;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .wwu-upload-hint {
+        display: block;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-muted);
+    }
+
+    // ---------- Error messages ----------
+
+    .wpcf7-not-valid-tip {
+        display: block;
+        margin-top: 6px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 20px;
+        color: var(--color-error);
+    }
+
+    // ---------- Submit: primary button L with the long arrow ----------
+
+    .wwu-actions {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 24px;
+        padding-top: 8px; // Figma: 8px on top of the 48px form gap.
+    }
+
+    .wwu-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 56px;
+        padding: 16px 24px;
+        border: 0;
+        border-radius: 0;
+        background: var(--color-primary);
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        text-transform: uppercase;
+        color: var(--color-white);
+        cursor: pointer;
+        transition: background-color var(--transition);
+
+        &::after {
+            content: "";
+            flex-shrink: 0;
+            width: 28.75px;
+            height: 11.05px;
+            background: currentColor;
+            -webkit-mask: $wwu-arrow-lg no-repeat center / contain;
+            mask: $wwu-arrow-lg no-repeat center / contain;
+            transition: transform var(--transition);
+        }
+
+        &:hover {
+            background: var(--color-primary-dark);
+
+            &::after {
+                transform: translateX(4px);
+            }
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: progress;
+        }
+    }
+
+    .wpcf7-spinner {
+        margin: 0;
+        background-color: var(--color-primary);
+        opacity: 1;
+    }
+
+    // Form message after submit.
+    .wpcf7 form .wpcf7-response-output {
+        margin: 32px 0 0;
+        padding: 12px 16px;
+        border: 1px solid var(--color-border);
+        background: var(--color-white);
+        font-family: var(--font-body);
+        font-size: 14px;
+        line-height: 20px;
+        color: var(--color-ink);
+    }
+
+    .wpcf7 form.sent .wpcf7-response-output {
+        border-color: var(--color-primary);
+        background: var(--color-mist);
+        color: var(--color-primary);
+    }
+
+    .wpcf7 form.invalid .wpcf7-response-output,
+    .wpcf7 form.unaccepted .wpcf7-response-output,
+    .wpcf7 form.payment-required .wpcf7-response-output,
+    .wpcf7 form.failed .wpcf7-response-output,
+    .wpcf7 form.aborted .wpcf7-response-output,
+    .wpcf7 form.spam .wpcf7-response-output {
+        border-color: var(--color-error);
+        color: var(--color-error);
+    }
+
+    // ---------- Responsive ----------
+
+    @include breakpoint-max(xxl) {
+        .wwu-enquiry-inner {
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+
+        .wwu-enquiry-aside {
+            flex-basis: 420px;
+        }
+    }
+
+    // Tablet: box moves above the form, full width.
+    @include breakpoint-max(xl) {
+        .wwu-enquiry-inner {
+            flex-direction: column-reverse;
+            align-items: stretch;
+            gap: 32px;
+            padding-top: 88px;
+            padding-bottom: 88px;
+        }
+
+        .wwu-enquiry-aside,
+        .wwu-enquiry-panel {
+            flex: none;
+        }
+
+        .wwu-enquiry-panel {
+            padding: 48px;
+        }
+    }
+
+    @include breakpoint-max(lg) {
+        .wwu-enquiry-panel {
+            gap: 40px;
+            padding: 40px 32px;
+        }
+
+        .wwu-form {
+            gap: 40px;
+        }
+    }
+
+    // Mobile (Home mobile patterns, 360 wide).
+    @include breakpoint-max(md) {
+        .wwu-enquiry-inner {
+            gap: 24px;
+            padding: 56px 16px;
+        }
+
+        .wwu-enquiry-panel {
+            gap: 32px;
+            padding: 24px 16px;
+        }
+
+        .wwu-enquiry-intro {
+            gap: 12px;
+        }
+
+        .wwu-enquiry-eyebrow {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 14px;
+            letter-spacing: 0.12px;
+        }
+
+        // Mobile H3 — 28 / 120%.
+        .wwu-enquiry-heading {
+            font-size: 28px;
+            line-height: 1.2;
+            letter-spacing: -0.28px;
+        }
+
+        .wwu-enquiry-notice {
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .wwu-enquiry-notice-text {
+            font-size: 14px;
+        }
+
+        .wwu-enquiry-guide {
+            padding: 24px 16px 12px;
+        }
+
+        .wwu-enquiry-guide-item {
+            padding: 14px 0;
+            font-size: 14px;
+        }
+
+        .wwu-form {
+            gap: 32px;
+        }
+
+        .wwu-group {
+            gap: 20px;
+        }
+
+        .wwu-row {
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .wwu-chips {
+            gap: 8px;
+        }
+
+        .wwu-chips label {
+            gap: 10px;
+            padding: 10px 14px 10px 12px;
+            font-size: 14px;
+        }
+
+        textarea.wwu-field-control {
+            height: 106px;
+        }
+
+        .wwu-upload {
+            padding: 16px;
+        }
+
+        .wwu-upload-text,
+        .wwu-upload-hint,
+        .wwu-upload-name,
+        .wpcf7-acceptance label {
+            font-size: 14px;
+        }
+
+        .wpcf7-acceptance label {
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        input.wwu-consent {
+            margin-top: 1px;
+        }
+
+        // Full-width S button (40px), short arrow.
+        .wwu-actions {
+            display: block;
+        }
+
+        .wwu-submit {
+            justify-content: space-between;
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 24px;
+            font-size: 14px;
+
+            &::after {
+                width: 16.75px;
+                -webkit-mask-image: $wwu-arrow-sm;
+                mask-image: $wwu-arrow-sm;
+            }
+        }
+
+        .wpcf7-spinner {
+            position: absolute;
+            top: 16px;
+            right: 56px;
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wwu-submit::after {
+            transition: none;
+        }
+    }
+}

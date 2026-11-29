@@ -2,7 +2,7 @@
 /**
  * Expertise › Methods & data types. Fields arrive in $args
  * (see inc/blocks/expertise-block.php).
- * Styles: src/styles/components/expertise/_methods.scss
+ * Styles: src/styles/components/expertise/methods.scss
  *
  * Intro (label, H2, text) left; table right with a Deep Ink header row and
  * striped rows. On mobile each row becomes a stacked block and the data

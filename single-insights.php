@@ -12,7 +12,7 @@
  *   CTA         → components/Shared/cta-band.php          (Insights › Article Settings)
  *
  * Post fields: inc/insights-meta.php ("Article details" box on each insight).
- * Styles: src/styles/components/insights/_single-*.scss · JS: src/scripts/components/insights.js
+ * Styles: src/styles/components/insights/single-*.scss · JS: src/scripts/components/insights.js
  *
  * @package niyom
  */

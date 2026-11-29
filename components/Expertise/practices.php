@@ -2,7 +2,7 @@
 /**
  * Expertise › Reproducibility & quality practices. Fields arrive in $args
  * (see inc/blocks/expertise-block.php).
- * Styles: src/styles/components/expertise/_practices.scss
+ * Styles: src/styles/components/expertise/practices.scss
  *
  * Deep Ink section: label + white H2 left, short text right; numbered
  * practices in a row (cyan number, title, text) under thin white rules.

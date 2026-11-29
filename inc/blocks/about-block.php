@@ -213,7 +213,7 @@ add_action('carbon_fields_register_fields', function () {
                 ->add_fields([
                     Field::make('text', 'label', __('Label', 'niyom'))
                         ->set_help_text(__('Small uppercase label on the left, e.g. Based in.', 'niyom')),
-                    Field::make('rich_text', 'value', __('Value', 'niyom'))
+                    Field::make('rich_text', 'detail', __('Value', 'niyom'))
                         ->set_help_text(__('Links work here (e.g. ORCID, Google Scholar, LinkedIn).', 'niyom')),
                 ])
                 ->set_header_template('<%- $_index + 1 %>')
@@ -222,25 +222,25 @@ add_action('carbon_fields_register_fields', function () {
                         '_id'   => 'about-founder-detail-1',
                         '_type' => '_',
                         'label' => 'Role',
-                        'value' => 'Founder & Principal Scientific Consultant',
+                        'detail' => 'Founder & Principal Scientific Consultant',
                     ],
                     [
                         '_id'   => 'about-founder-detail-2',
                         '_type' => '_',
                         'label' => 'Based in',
-                        'value' => 'Bangladesh',
+                        'detail' => 'Bangladesh',
                     ],
                     [
                         '_id'   => 'about-founder-detail-3',
                         '_type' => '_',
                         'label' => 'Focus areas',
-                        'value' => 'Computational biosciences · Research support · Scientific engagement',
+                        'detail' => 'Computational biosciences · Research support · Scientific engagement',
                     ],
                     [
                         '_id'   => 'about-founder-detail-4',
                         '_type' => '_',
                         'label' => 'Research profiles',
-                        'value' => '[ORCID · Google Scholar · LinkedIn — links to be supplied]',
+                        'detail' => '[ORCID · Google Scholar · LinkedIn — links to be supplied]',
                     ],
                 ])
                 ->set_help_text(__('Each tab is one row of the table. Drag tabs to reorder. Rows with no label and no value are hidden.', 'niyom')),
@@ -537,10 +537,11 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('file', 'file', __('Download File', 'niyom'))
                         ->set_value_type('url')
                         ->set_width(50)
-                        ->set_help_text(__('No file = no download link.', 'niyom')),
+                        ->set_help_text(__('No file = the label shows but is not clickable.', 'niyom')),
                     Field::make('text', 'download_label', __('Download Label', 'niyom'))
                         ->set_default_value('Download')
-                        ->set_width(50),
+                        ->set_width(50)
+                        ->set_help_text(__('Leave empty to hide Download on this row.', 'niyom')),
                 ])
                 ->set_header_template('<%- $_index + 1 %>')
                 ->set_default_value([
@@ -651,7 +652,7 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('text', 'label', __('Label', 'niyom'))
                         ->set_help_text(__('Small uppercase label, e.g. "Base".', 'niyom')),
 
-                    Field::make('textarea', 'value', __('Value', 'niyom'))
+                    Field::make('textarea', 'text', __('Value', 'niyom'))
                         ->set_rows(2)
                         ->set_help_text(__('Press Enter for a new line. Bengali text is supported.', 'niyom')),
                 ])
@@ -661,19 +662,19 @@ add_action('carbon_fields_register_fields', function () {
                         '_id'   => 'about-roots-fact-base',
                         '_type' => '_',
                         'label' => 'Base',
-                        'value' => 'Bangladesh',
+                        'text' => 'Bangladesh',
                     ],
                     [
                         '_id'   => 'about-roots-fact-reach',
                         '_type' => '_',
                         'label' => 'Reach',
-                        'value' => 'Researchers and institutions worldwide',
+                        'text' => 'Researchers and institutions worldwide',
                     ],
                     [
                         '_id'   => 'about-roots-fact-language',
                         '_type' => '_',
                         'label' => 'Working language',
-                        'value' => 'English · বাংলা',
+                        'text' => 'English · বাংলা',
                     ],
                 ])
                 ->set_help_text(__('Shown in a row of up to 3 columns (stacked on mobile).', 'niyom')),

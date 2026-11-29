@@ -4,8 +4,8 @@
  * (see inc/blocks/home-global.php). Styles: src/styles/components/home/global.scss
  *
  * Media: the image always prints (when set). If a video is set it plays
- * muted on a loop over the image; with "reduce motion" on, CSS hides the
- * video and the image shows instead. Each part prints only when it has content.
+ * muted, continuously on a loop, over the image (the image is its poster and
+ * shows while the video loads). Each part prints only when it has content.
  *
  * @package niyom
  */
@@ -86,7 +86,7 @@ if (!$has_media) {
                         muted
                         loop
                         playsinline
-                        preload="metadata"
+                        preload="auto"
                         aria-hidden="true"></video>
                 <?php endif; ?>
             </div>

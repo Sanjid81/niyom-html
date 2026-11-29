@@ -18,7 +18,8 @@ function niyom_logo($context = 'header')
 {
     $context = $context === 'footer' ? 'footer' : 'header';
     $image   = niyom_option('niyom_' . $context . '_logo');
-    $text    = trim((string) niyom_option('niyom_' . $context . '_logo_text'));
+    // Footer logo is one full image (no text).
+    $text    = $context === 'footer' ? '' : trim((string) niyom_option('niyom_' . $context . '_logo_text'));
 
     if (!$image && $text === '') {
         return '';

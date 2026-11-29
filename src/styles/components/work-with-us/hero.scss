@@ -1,0 +1,43 @@
+// =====================================================================
+// Work With Us › Hero — Figma "02 — Hero" (305:9393, 1920 wide).
+// Reuses the About hero (components/About/hero.php); this wrapper only
+// sets the 570px text column and the 60px bottom spacing (the enquiry
+// section below brings its own 140px).
+// =====================================================================
+
+.wwu-hero {
+    .about-hero .about-hero-inner {
+        padding-bottom: 60px;
+    }
+
+    .about-hero .about-hero-aside {
+        flex-basis: 570px;
+    }
+
+    @include breakpoint-max(xl) {
+        .about-hero .about-hero-inner {
+            padding-bottom: 56px;
+        }
+
+        .about-hero .about-hero-aside {
+            flex-basis: 440px;
+        }
+    }
+
+    // Stacked hero: the text column is no longer a 570px flex item.
+    @include breakpoint-max(lg) {
+        .about-hero .about-hero-inner {
+            padding-bottom: 48px;
+        }
+
+        .about-hero .about-hero-aside {
+            flex-basis: auto;
+        }
+    }
+
+    @include breakpoint-max(md) {
+        .about-hero .about-hero-inner {
+            padding-bottom: 40px;
+        }
+    }
+}

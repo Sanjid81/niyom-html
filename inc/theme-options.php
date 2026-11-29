@@ -60,7 +60,12 @@ add_action('carbon_fields_register_fields', function () {
     // Footer (footer.php). Column links come from Appearance › Menus.
     Container::make('theme_options', __('Footer', 'niyom'))
         ->set_page_parent($options)
-        ->add_tab(__('Logo', 'niyom'), $logo_fields('niyom_footer'))
+        ->add_tab(__('Logo', 'niyom'), [
+            Field::make('image', 'niyom_footer_logo', __('Logo Image', 'niyom'))
+                ->set_value_type('url')
+                ->set_default_value(NIYOM_URI . '/assets/images/brand/logo-footer.png')
+                ->set_help_text(__('Full logo (mark + name) as one image. PNG, JPG or SVG. Shown at 173 × 64.', 'niyom')),
+        ])
         ->add_tab(__('Link Columns', 'niyom'), [
             Field::make('html', 'niyom_footer_menu_note')
                 ->set_html('<p>' . esc_html__('Links in each column come from Appearance › Menus: "Footer Column 1/2/3". A column with no links is hidden. On mobile each column is an accordion; the first starts open.', 'niyom') . '</p>'),

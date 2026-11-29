@@ -10,7 +10,7 @@ html {
     scroll-behavior: smooth;
 }
 
-// Font, size and color for body are set in _typography.scss.
+// Font, size and color for body are set in typography.scss.
 body {
     background: var(--color-white);
     -webkit-font-smoothing: antialiased;
@@ -39,7 +39,7 @@ button {
     cursor: pointer;
 }
 
-// Figma: 1920 canvas, 120px sides (padding steps down in _variables.scss).
+// Figma: 1920 canvas, 120px sides (padding steps down in variables.scss).
 .container {
     width: 100%;
     max-width: var(--container-max);

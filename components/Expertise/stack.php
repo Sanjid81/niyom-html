@@ -2,7 +2,7 @@
 /**
  * Expertise › Tools & technologies. Fields arrive in $args
  * (see inc/blocks/expertise-block.php).
- * Styles: src/styles/components/expertise/_stack.scss
+ * Styles: src/styles/components/expertise/stack.scss
  *
  * Label + H2 left; outlined tool pills right (one tool per line in the
  * field). Each part prints only when it has content.

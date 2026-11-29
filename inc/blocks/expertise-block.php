@@ -42,7 +42,7 @@ use Carbon_Fields\Field;
  * Figma: 02 — Hero (303:3595). Label, H1 left; paragraph right; wide image
  * below. The Figma buttons are hidden, so the button fields start empty.
  * Markup: components/About/hero.php · Styles: src/styles/components/about/hero.scss
- * (+ src/styles/components/expertise/_hero.scss)
+ * (+ src/styles/components/expertise/hero.scss)
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -113,7 +113,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 03 — Introduction (303:3616). Label, H2 and short text left;
  * "Methods matrix" table right (Deep Ink header row, striped rows).
  * On mobile each table row becomes a stacked card.
- * Markup: components/Expertise/methods.php · Styles: src/styles/components/expertise/_methods.scss
+ * Markup: components/Expertise/methods.php · Styles: src/styles/components/expertise/methods.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -188,7 +188,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 05 — Scientific Domains & Specialisations (312:10348). Warm
  * off-white. Intro left; groups right, each a teal label over tag pills.
- * Markup: components/Expertise/domains.php · Styles: src/styles/components/expertise/_domains.scss
+ * Markup: components/Expertise/domains.php · Styles: src/styles/components/expertise/domains.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -263,7 +263,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: "Content" (303:3655), "The stack behind our work.". Label + H2
  * left; outlined tool pills (JetBrains Mono) right. The hidden button and
  * hidden card row in this Figma frame are not built.
- * Markup: components/Expertise/stack.php · Styles: src/styles/components/expertise/_stack.scss
+ * Markup: components/Expertise/stack.php · Styles: src/styles/components/expertise/stack.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -301,7 +301,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 07 — Reproducibility & Quality Practices (312:10390). Deep Ink.
  * Label + white H2 left, short text right; four numbered practices in a
  * row (cyan numbers, white titles) under thin white rules.
- * Markup: components/Expertise/practices.php · Styles: src/styles/components/expertise/_practices.scss
+ * Markup: components/Expertise/practices.php · Styles: src/styles/components/expertise/practices.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -387,7 +387,7 @@ add_action('carbon_fields_register_fields', function () {
  * H2; bordered cards two per row: type label, title, citation line and a
  * "View publication" link. Cards are entered by hand (no matching post
  * type: Insights cards have images and dates, these do not).
- * Markup: components/Expertise/publications.php · Styles: src/styles/components/expertise/_publications.scss
+ * Markup: components/Expertise/publications.php · Styles: src/styles/components/expertise/publications.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -465,7 +465,7 @@ add_action('carbon_fields_register_fields', function () {
  * insights markup. The wrapper .ex-resources sets 120px sides, the wider
  * heading and turns the button into the "ALL INSIGHTS ⟶" text link.
  * Markup: components/Home/insights.php · Styles: src/styles/components/home/insights.scss
- * (+ src/styles/components/expertise/_resources.scss)
+ * (+ src/styles/components/expertise/resources.scss)
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -528,8 +528,8 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 08 — CTA (303:3816). Teal band with network image, label, white
  * heading and two white buttons (both the white "inverse" style in Figma,
  * so the second button can be switched from outline to white).
- * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/_cta-band.scss
- * (+ white second button: src/styles/components/expertise/_cta.scss)
+ * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/cta-band.scss
+ * (+ white second button: src/styles/components/expertise/cta.scss)
  */
 add_action('carbon_fields_register_fields', function () {
 

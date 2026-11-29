@@ -1,11 +1,4 @@
-// =====================================================================
-// About "Research Integrity & Ethics" — Figma "About NIYOM › 06 — Research
-// Integrity & Ethics" (290:4927, 1920 wide). No mobile About frame in Figma:
-// mobile follows the Home mobile patterns.
-// Deep Ink section, faint background image (4%), intro left (640px),
-// commitments right in 2 columns with white 20% top borders.
-// Markup: components/About/integrity.php
-// =====================================================================
+
 
 .about-integrity {
     position: relative;
@@ -161,18 +154,27 @@
         }
     }
 
-    // Tablet: intro on top, commitments below in 2 columns.
-    @include breakpoint-max(lg) {
+    // Laptop / tablet: intro on top, commitments below in 2 columns
+    // (side by side the commitments get too narrow below 1200).
+    @include breakpoint-max(xl) {
         .about-integrity-inner {
             grid-template-columns: minmax(0, 1fr);
-            row-gap: 48px;
-            padding-top: 96px;
-            padding-bottom: 96px;
+            row-gap: 56px;
+            padding-top: 100px;
+            padding-bottom: 100px;
         }
 
         .about-integrity-intro {
-            max-width: 640px;
+            max-width: 720px;
             gap: 24px;
+        }
+    }
+
+    @include breakpoint-max(lg) {
+        .about-integrity-inner {
+            row-gap: 48px;
+            padding-top: 88px;
+            padding-bottom: 88px;
         }
     }
 

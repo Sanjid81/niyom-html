@@ -2,7 +2,7 @@
 /**
  * Events & Partnerships › Pilots slider markup. Fields arrive in $args
  * (see inc/blocks/events-hub-block.php).
- * Styles: src/styles/components/events-hub/_pilots.scss
+ * Styles: src/styles/components/events-hub/pilots.scss
  * JS: src/scripts/components/events-hub.js (Swiper)
  *
  * Mist cards (image left, text right) in a Swiper slider with a

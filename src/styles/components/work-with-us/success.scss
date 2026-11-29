@@ -1,0 +1,217 @@
+// =====================================================================
+// Work With Us › Enquiry received — Figma "09b — Work With Us / Success
+// State › 02 — Confirmation" (289:2010, 1920 wide): warm off-white,
+// 160/120 padding, copy left (36px gaps), 560 × 680 image right, 120px apart.
+// No mobile frame in Figma: mobile follows the Home mobile patterns.
+// Markup: components/WorkWithUs/success.php
+// =====================================================================
+
+.wwu-success {
+    background: var(--color-subtle-bg);
+
+    .wwu-success-inner {
+        display: flex;
+        align-items: center;
+        gap: 120px;
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 160px var(--container-padding);
+    }
+
+    .wwu-success-copy {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 36px;
+        min-width: 0;
+    }
+
+    .wwu-success-icon {
+        display: block;
+        width: 72px;
+        height: 72px;
+        color: var(--color-primary);
+
+        svg,
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    // Labels/L — JetBrains Mono Medium 14 / 100%, Dark 60, "( … )".
+    .wwu-success-eyebrow {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--color-muted);
+
+        &::before { content: "( "; }
+        &::after { content: " )"; }
+    }
+
+    // D1 — Inter 90 / 100% / -4% (scales down with the viewport).
+    .wwu-success-heading {
+        margin: 0;
+        font-size: clamp(56px, 4.6875vw, 90px);
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--color-heading);
+    }
+
+    // Body/L — 18 / 140%, Body text colour, 720px.
+    .wwu-success-text {
+        max-width: 720px;
+        font-size: 18px;
+        line-height: 1.4;
+        color: var(--color-ink-80);
+    }
+
+    // ---------- Buttons ----------
+
+    .wwu-success-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .wwu-success-button.btn--secondary {
+        border-width: 1.2px;
+    }
+
+    // ---------- Image: 560 × 680 ----------
+
+    .wwu-success-media {
+        position: relative;
+        flex: 0 0 560px;
+        margin: 0;
+        aspect-ratio: 560 / 680;
+        overflow: hidden;
+        background: var(--color-mist);
+    }
+
+    .wwu-success-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    // ---------- Responsive ----------
+
+    @include breakpoint-max(xxl) {
+        .wwu-success-inner {
+            gap: 80px;
+            padding-top: 120px;
+            padding-bottom: 120px;
+        }
+
+        .wwu-success-media {
+            flex-basis: 440px;
+        }
+    }
+
+    @include breakpoint-max(xl) {
+        .wwu-success-inner {
+            gap: 56px;
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        .wwu-success-copy {
+            gap: 28px;
+        }
+
+        .wwu-success-heading {
+            font-size: 56px;
+            line-height: 1.02;
+            letter-spacing: -1.6px;
+        }
+
+
+        .wwu-success-media {
+            flex-basis: 360px;
+        }
+    }
+
+    // Tablet: image moves below the text.
+    @include breakpoint-max(lg) {
+        .wwu-success-inner {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 48px;
+            padding-top: 80px;
+            padding-bottom: 80px;
+        }
+
+        .wwu-success-media {
+            flex: none;
+            aspect-ratio: 16 / 9;
+        }
+    }
+
+    // Mobile (Home mobile patterns, 360 wide).
+    @include breakpoint-max(md) {
+        .wwu-success-inner {
+            gap: 32px;
+            padding: 56px 16px;
+        }
+
+        .wwu-success-copy {
+            gap: 20px;
+        }
+
+        .wwu-success-icon {
+            width: 56px;
+            height: 56px;
+        }
+
+        .wwu-success-eyebrow {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 14px;
+            letter-spacing: 0.12px;
+        }
+
+        // Mobile D1 — 48 / 102% / -1%; one flowing text.
+        .wwu-success-heading {
+            font-size: 40px;
+            line-height: 1.05;
+            letter-spacing: -0.4px;
+
+            br {
+                display: none;
+            }
+        }
+
+        .wwu-success-text {
+            font-size: 16px;
+        }
+
+
+
+
+        .wwu-success-media {
+            aspect-ratio: 328 / 260;
+        }
+    }
+
+    @include breakpoint-max(sm) {
+        .wwu-success-buttons {
+            flex-direction: column;
+            align-self: stretch;
+            gap: 12px;
+        }
+
+        .wwu-success-button {
+            justify-content: space-between;
+            width: 100%;
+        }
+    }
+}

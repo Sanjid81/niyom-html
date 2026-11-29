@@ -1,7 +1,7 @@
 <?php
 /**
  * Events & Partnerships › Hero markup. Fields arrive in $args
- * (see inc/blocks/events-hub-block.php). Styles: src/styles/components/events-hub/_hero.scss
+ * (see inc/blocks/events-hub-block.php). Styles: src/styles/components/events-hub/hero.scss
  *
  * Label; heading + paragraph left, quick links right (bottom-aligned);
  * wide image below. Each part prints only when its field has content.

@@ -5,7 +5,7 @@
  * 1000 × 640 left, meta + H3 title + excerpt + button right (80px gap).
  * The post comes from the block's "Featured insight" field, or the newest
  * insight ($args['featured_id'] is set in the render callback).
- * Styles: src/styles/components/insights/_featured.scss
+ * Styles: src/styles/components/insights/featured.scss
  *
  * @package niyom
  */

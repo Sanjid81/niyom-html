@@ -12,7 +12,7 @@
  *            (?show=2 renders two pages) — both reload the page.
  *   With JS: src/scripts/components/insights.js fetches cards from
  *            /wp-json/niyom/v1/insights (inc/insights-meta.php) instead.
- * Styles: src/styles/components/insights/_grid.scss + _card.scss
+ * Styles: src/styles/components/insights/grid.scss + card.scss
  *
  * @package niyom
  */

@@ -21,7 +21,7 @@
  * Two reused sections sit on the warm off-white (#FCFBF7) in this Figma
  * page while their components are white. The render callbacks wrap them
  * in <div class="rs-tone-subtle">, styled in
- * src/styles/components/research-support/_tone.scss.
+ * src/styles/components/research-support/tone.scss.
  *
  * Figma: "Research Support" (296:8932, 1920 wide). No mobile frame exists
  * in Figma; mobile follows the Home mobile patterns (276:1785).
@@ -117,7 +117,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 03 — Introduction (296:8955). Label + large statement left,
  * paragraph right.
- * Markup: components/Shared/intro.php · Styles: src/styles/components/shared/_intro.scss
+ * Markup: components/Shared/intro.php · Styles: src/styles/components/shared/intro.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -268,7 +268,7 @@ add_action('carbon_fields_register_fields', function () {
  * Intro and four step cards with 80px icons, on warm off-white. The hidden
  * timeline frame and button in Figma are not built (button left empty).
  * Markup: components/Home/how-it-works.php · Styles: src/styles/components/home/how-it-works.scss
- * Background: src/styles/components/research-support/_tone.scss
+ * Background: src/styles/components/research-support/tone.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -375,7 +375,7 @@ add_action('carbon_fields_register_fields', function () {
  * of what research support never includes. The hidden timeline frame and
  * button in Figma are not built.
  * Markup: components/ResearchSupport/deliverables.php
- * Styles: src/styles/components/research-support/_deliverables.scss
+ * Styles: src/styles/components/research-support/deliverables.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -514,9 +514,9 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 07 — FAQs (296:9081). Heading left, accordion right, on warm
  * off-white.
- * Markup: components/Shared/faq.php · Styles: src/styles/components/shared/_faq.scss
+ * Markup: components/Shared/faq.php · Styles: src/styles/components/shared/faq.scss
  * Script: src/scripts/components/shared-faq.js
- * Background: src/styles/components/research-support/_tone.scss
+ * Background: src/styles/components/research-support/tone.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -603,7 +603,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 08 — CTA (296:9091). Teal band with network image, label, white
  * heading and a white button.
- * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/_cta-band.scss
+ * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/cta-band.scss
  */
 add_action('carbon_fields_register_fields', function () {
 

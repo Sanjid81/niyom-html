@@ -20,7 +20,7 @@ $details = [];
 foreach ((array) ($args['founder_details'] ?? []) as $row) {
     $detail = [
         'label' => trim((string) ($row['label'] ?? '')),
-        'value' => niyom_rich_text($row['value'] ?? ''),
+        'value' => niyom_rich_text($row['detail'] ?? ''),
     ];
 
     if ($detail['label'] !== '' || $detail['value']) {

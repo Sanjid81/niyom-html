@@ -2,7 +2,8 @@
 /**
  * Home Insights section markup. Fields arrive in $args (see inc/blocks/home-insights.php).
  * Cards are the latest "insights" posts; the grid is hidden when there are none.
- * Desktop: 4-column grid. Mobile: horizontal scroll with snap (CSS only).
+ * Slider on every device (Swiper, src/scripts/components/home-insights.js):
+ * desktop 4 cards visible, tablet ~2.5, mobile 260px cards.
  *
  * @package niyom
  */
@@ -71,14 +72,15 @@ $heading_id = wp_unique_id('home-insights-heading-');
         <?php endif; ?>
 
         <?php if ($posts) : ?>
-            <ul class="home-insights-grid" role="list">
+            <div class="home-insights-slider swiper">
+            <ul class="home-insights-grid swiper-wrapper" role="list">
                 <?php foreach ($posts as $post_item) :
                     $permalink = get_permalink($post_item);
                     $title     = get_the_title($post_item);
                     $terms     = get_the_terms($post_item, 'insight_category');
                     $term_name = ($terms && !is_wp_error($terms)) ? $terms[0]->name : '';
                     ?>
-                    <li class="home-insights-card">
+                    <li class="home-insights-card swiper-slide">
                         <?php if (has_post_thumbnail($post_item)) : ?>
                             <a class="home-insights-media" href="<?php echo esc_url($permalink); ?>" tabindex="-1" aria-hidden="true">
                                 <?php echo get_the_post_thumbnail($post_item, 'large', [
@@ -119,6 +121,7 @@ $heading_id = wp_unique_id('home-insights-heading-');
                     </li>
                 <?php endforeach; ?>
             </ul>
+            </div>
         <?php endif; ?>
 
     </div>

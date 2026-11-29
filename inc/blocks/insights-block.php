@@ -64,7 +64,7 @@ function niyom_insights_featured_id($picked)
 // =====================================================================
 /**
  * Figma: 02 — Hero (303:7341). Label; H1 left, paragraph right.
- * Markup: components/Insights/hero.php · Styles: src/styles/components/insights/_hero.scss
+ * Markup: components/Insights/hero.php · Styles: src/styles/components/insights/hero.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -100,7 +100,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 03 — Featured Article (303:7735). Image, date · category, title,
  * excerpt and button come from the chosen insight (title, excerpt,
  * featured image, Insight Category). The hidden author row is not built.
- * Markup: components/Insights/featured.php · Styles: src/styles/components/insights/_featured.scss
+ * Markup: components/Insights/featured.php · Styles: src/styles/components/insights/featured.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -136,7 +136,7 @@ add_action('carbon_fields_register_fields', function () {
  * LOAD MORE INSIGHTS. Cards are the published insights, newest first,
  * without the featured article. Tabs list the Insight Categories that
  * have posts. The hidden "Topic" select in Figma is not built.
- * Markup: components/Insights/grid.php · Styles: src/styles/components/insights/_grid.scss
+ * Markup: components/Insights/grid.php · Styles: src/styles/components/insights/grid.scss
  * JS: src/scripts/components/insights.js (REST: /wp-json/niyom/v1/insights)
  */
 add_action('carbon_fields_register_fields', function () {
@@ -204,7 +204,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 08 — CTA (303:7563). Teal band: label + heading left, email field
  * + SUBSCRIBE and a note right. The form is Contact Form 7 "Newsletter".
- * Markup: components/Insights/newsletter.php · Styles: src/styles/components/insights/_newsletter.scss
+ * Markup: components/Insights/newsletter.php · Styles: src/styles/components/insights/newsletter.scss
  */
 add_action('carbon_fields_register_fields', function () {
 

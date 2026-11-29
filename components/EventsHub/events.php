@@ -2,7 +2,7 @@
 /**
  * Events & Partnerships › Events markup. Fields arrive in $args
  * (see inc/blocks/events-hub-block.php).
- * Styles: src/styles/components/events-hub/_events.scss
+ * Styles: src/styles/components/events-hub/events.scss
  * JS: src/scripts/components/events-hub.js
  *
  * Every event is printed. Each card carries its date (data-start / data-end)

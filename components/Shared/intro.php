@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared › Intro (overview) section. Fields arrive in $args.
- * Styles: src/styles/components/shared/_intro.scss · Docs: components/Shared/README.md
+ * Styles: src/styles/components/shared/intro.scss · Docs: components/Shared/README.md
  *
  * White section: label + large statement (H3) on the left, paragraph on the
  * right, bottom-aligned. Used after the hero on the service pages.

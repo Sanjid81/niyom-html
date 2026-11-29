@@ -1,9 +1,4 @@
-// =====================================================================
-// About › Hero — Figma "About NIYOM — Desktop › 02 — Hero" (290:4853, 1920 wide).
-// No mobile About frame in Figma: mobile (≤ 768) follows the Home mobile
-// patterns (276:1785) — 16px sides, 12px label, smaller heading.
-// Markup: components/About/hero.php
-// =====================================================================
+
 
 .about-hero {
     background: var(--color-white);
@@ -59,7 +54,7 @@
         min-width: 0;
         margin: 0;
         font-family: var(--font-heading);
-        font-size: clamp(48px, 3.3333vw, 64px);
+        font-size: clamp(48px, 3.3334vw, 64px); // 3.3334 (not 3.3333) so 1920 hits exactly 64px.
         font-weight: 400;
         line-height: 1;
         letter-spacing: -0.04em;

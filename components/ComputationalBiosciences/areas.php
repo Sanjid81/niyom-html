@@ -2,7 +2,7 @@
 /**
  * Computational Biosciences › Areas ("Five areas of computational support").
  * Fields arrive in $args (see inc/blocks/computational-biosciences-block.php).
- * Styles: src/styles/components/computational-biosciences/_areas.scss
+ * Styles: src/styles/components/computational-biosciences/areas.scss
  *
  * Warm off-white section: label, heading and text on the left; numbered list
  * on the right, each row with a title, text and tag pills.

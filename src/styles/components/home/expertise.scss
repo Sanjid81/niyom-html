@@ -1,12 +1,9 @@
 // =====================================================================
-// Home Expertise — Figma "Home — Desktop › Expertise" (182:541, 1920 × 755)
-// and "Home — Mobile › Expertise" (276:1839, 360 wide).
-// Deep Ink section, faint background image, intro left, card slider right
-// running off the right edge, "‹ 01 / 03 ›" pager under the cards.
-// Markup: components/Home/expertise.php · JS: src/scripts/components/home-expertise.js
+// Home › Expertise — Deep Ink section with a faint network background.
+// Desktop 1920: 140px top/bottom, 120px sides; copy left (vertically
+// centred), 880 × 560 image right. Tablet/mobile: copy on top, image below.
+// Markup: components/Home/expertise.php
 // =====================================================================
-
-$expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
 .home-expertise {
     position: relative;
@@ -15,7 +12,7 @@ $expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     background: var(--color-ink);
     color: var(--color-white);
 
-    // ---------- Background image (Figma: 2000 × 1143, centred, 7%) ----------
+    // ---------- Background image (centred, 7%) ----------
 
     .home-expertise-bg {
         position: absolute;
@@ -23,7 +20,7 @@ $expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
         left: 50%;
         z-index: -1;
         width: max(2000px, 100%);
-        height: max(1143px, 100%);
+        height: 100%;
         opacity: 0.07;
         transform: translateX(-50%);
         pointer-events: none;
@@ -39,39 +36,28 @@ $expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
     .home-expertise-inner {
         display: flex;
-        align-items: flex-start;
-        gap: 140px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 120px;
         max-width: var(--container-max);
         margin: 0 auto;
-        // 78px bottom = Figma 140 minus the pager row (40 gap + 22 row).
-        padding: 140px 0 78px var(--container-padding);
+        padding: 140px var(--container-padding);
     }
 
-    &--no-cards .home-expertise-inner {
-        padding-right: var(--container-padding);
-        padding-bottom: 140px;
-    }
+    // ---------- Copy ----------
 
-    // ---------- Intro ----------
-
-    .home-expertise-intro {
+    .home-expertise-content {
         display: flex;
-        flex: 0 0 495px;
+        flex: 1 1 0;
         flex-direction: column;
         align-items: flex-start;
-        gap: 60px;
-        max-width: 495px;
-    }
-
-    .home-expertise-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 30px;
-        width: 100%;
+        min-width: 0;
+        max-width: 680px;
     }
 
     // Figma "Labels/L": JetBrains Mono Medium 14 / 100%, White 60%.
     .home-expertise-eyebrow {
+        margin: 0 0 30px;
         font-size: 14px;
         font-weight: 500;
         line-height: 1;
@@ -80,10 +66,13 @@ $expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     }
 
     .home-expertise-heading {
+        margin: 0;
         color: var(--color-white);
     }
 
     .home-expertise-text {
+        max-width: 495px;
+        margin-top: 30px;
         color: var(--color-white-80);
 
         a {
@@ -91,181 +80,24 @@ $expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
         }
     }
 
-    // ---------- Slider ----------
-
-    .home-expertise-slider-wrap {
-        display: flex;
-        flex: 1 1 auto;
-        flex-direction: column;
-        gap: 40px;
-        min-width: 0;
+    .home-expertise-button {
+        margin-top: 60px;
     }
 
-    .home-expertise-slider {
-        width: 100%;
+    // ---------- Image (880 × 560 at 1920) ----------
+
+    .home-expertise-media {
+        flex: 0 0 52.381%; // 880 / 1680
         margin: 0;
-        // Before Swiper starts, cards still sit in a clipped row.
+        aspect-ratio: 880 / 560;
         overflow: hidden;
+        background: rgba(255, 255, 255, 0.04);
     }
 
-    .home-expertise-card.swiper-slide {
-        display: flex;
-        flex-direction: column;
-        flex-shrink: 0;
-        width: 520px;
-        height: auto; // Equal heights: slides stretch to the tallest.
-        padding: 8px;
-        background: var(--color-mist);
-        color: var(--color-ink);
-    }
-
-    // Before Swiper runs, space cards like the Figma (30px).
-    &:not(.is-ready) .home-expertise-card + .home-expertise-card {
-        margin-left: 30px;
-    }
-
-    .home-expertise-card-media {
-        flex-shrink: 0;
-        height: 230px;
-        overflow: hidden;
-        background: rgba(11, 58, 83, 0.08);
-    }
-
-    .home-expertise-card-image {
+    .home-expertise-image {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.8s $expertise-ease;
-    }
-
-    .home-expertise-card:hover .home-expertise-card-image {
-        transform: scale(1.04);
-    }
-
-    .home-expertise-card-body {
-        display: flex;
-        flex: 1 1 auto;
-        flex-direction: column;
-        gap: 24px;
-        padding: 24px 16px 16px;
-    }
-
-    .home-expertise-card-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        min-height: 107px;
-    }
-
-    // Figma "Headings/H5": Inter 28 / 120% / -2%.
-    .home-expertise-card-title {
-        font-family: var(--font-heading);
-        font-size: 28px;
-        font-weight: 400;
-        line-height: 1.2;
-        letter-spacing: -0.56px;
-        color: var(--color-ink);
-    }
-
-    // Figma "Body/M": Inter 16 / 140%, Body text.
-    .home-expertise-card-text {
-        font-size: 16px;
-        line-height: 1.4;
-        color: var(--color-ink-80);
-    }
-
-    // ---------- Chips (Expertise Tags) ----------
-
-    .home-expertise-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 4px;
-        margin-top: auto;
-    }
-
-    .home-expertise-chip {
-        display: inline-flex;
-        align-items: center;
-        padding: 4px 10px;
-        border: 1px solid rgba(11, 58, 83, 0.2);
-        border-radius: var(--radius-pill);
-        background: rgba(54, 196, 204, 0.05);
-        font-size: 12px;
-        line-height: 1.4;
-        color: var(--color-teal);
-        white-space: nowrap;
-    }
-
-    // ---------- Pager ‹ 01 / 03 › ----------
-
-    .home-expertise-pager {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        margin-left: -5px; // Chevron sits ~5px inside its 18px box; line it up with the cards.
-
-        &[hidden] {
-            display: none;
-        }
-    }
-
-    .home-expertise-nav {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 18px;
-        height: 18px;
-        padding: 0;
-        border: 0;
-        color: var(--color-white);
-        transition: color var(--transition), opacity var(--transition);
-
-        // Bigger tap area without moving anything.
-        &::before {
-            content: "";
-            position: absolute;
-            inset: -13px;
-        }
-
-        &:hover {
-            color: var(--color-cyan);
-        }
-
-        &:focus-visible {
-            outline: 2px solid var(--color-cyan);
-            outline-offset: 4px;
-        }
-
-        &.is-disabled {
-            opacity: 0.35;
-            cursor: default;
-            pointer-events: none;
-        }
-
-        &--prev .home-expertise-nav-icon {
-            transform: scaleX(-1);
-        }
-    }
-
-    .home-expertise-nav-icon {
-        flex-shrink: 0;
-        width: 8.12px;
-        height: 14.12px;
-    }
-
-    // Figma: Inter 16 / 140%, "01" white, " / 03" White 60%.
-    .home-expertise-fraction {
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.4;
-        color: var(--color-white-60);
-        white-space: nowrap;
-        font-variant-numeric: tabular-nums;
-    }
-
-    .home-expertise-current {
-        color: var(--color-white);
     }
 
     // ---------- Responsive ----------
@@ -274,20 +106,11 @@ $expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
         .home-expertise-inner {
             gap: 80px;
             padding-top: 120px;
-            padding-bottom: 58px; // 120 - 62 (pager row)
-        }
-
-        &--no-cards .home-expertise-inner {
             padding-bottom: 120px;
         }
 
-        .home-expertise-intro {
-            flex-basis: 420px;
-            max-width: 420px;
-        }
-
-        .home-expertise-card.swiper-slide {
-            width: 460px;
+        .home-expertise-media {
+            flex-basis: 50%;
         }
     }
 
@@ -296,160 +119,66 @@ $expertise-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
             gap: 56px;
         }
 
-        .home-expertise-intro {
-            flex-basis: 360px;
-            max-width: 360px;
-            gap: 48px;
-        }
-
-        .home-expertise-card.swiper-slide {
-            width: 420px;
-        }
-
-        .home-expertise-card-title {
-            font-size: 24px;
-            letter-spacing: -0.24px;
+        .home-expertise-button {
+            margin-top: 48px;
         }
     }
 
-    // Tablet: intro on top, slider full width below.
+    // Tablet: copy on top, image full width below.
     @include breakpoint-max(lg) {
         .home-expertise-inner {
             flex-direction: column;
+            align-items: stretch;
             gap: 48px;
             padding-top: 96px;
-            padding-bottom: 72px;
-        }
-
-        &--no-cards .home-expertise-inner {
             padding-bottom: 96px;
         }
 
-        .home-expertise-intro {
-            flex: none;
+        .home-expertise-content {
             max-width: 640px;
-            gap: 40px;
         }
 
-        .home-expertise-copy {
-            gap: 24px;
+        .home-expertise-text {
+            margin-top: 24px;
         }
 
-        .home-expertise-slider-wrap {
+        .home-expertise-button {
+            margin-top: 40px;
+        }
+
+        .home-expertise-media {
+            flex: none;
             width: 100%;
         }
     }
 
-    // Mobile (Figma 360): 16px sides, 230px cards, 2-line descriptions.
+    // Mobile (Home mobile patterns): 16px sides, 56px top/bottom.
     @include breakpoint-max(md) {
         .home-expertise-inner {
             gap: 32px;
-            padding: 56px 0 56px 16px;
-        }
-
-        &--no-cards .home-expertise-inner {
-            padding-right: 16px;
-        }
-
-        .home-expertise-intro {
-            gap: 20px;
-            max-width: 100%;
-        }
-
-        .home-expertise-copy {
-            gap: 20px;
+            padding: 56px 16px;
         }
 
         // Figma mobile: JetBrains Mono Medium 13, 0.52px tracking, White 80%.
         .home-expertise-eyebrow {
+            margin-bottom: 20px;
             font-size: 13px;
             line-height: normal;
             letter-spacing: 0.52px;
             color: var(--color-white-80);
         }
 
-        .home-expertise-intro,
-        .home-expertise-copy {
-            padding-right: 16px;
+        .home-expertise-text {
+            max-width: none;
+            margin-top: 20px;
         }
 
-        .home-expertise-slider-wrap {
-            gap: 24px;
+        .home-expertise-button {
+            margin-top: 24px;
         }
 
-        .home-expertise-card.swiper-slide {
-            width: 230px;
-            padding: 4.6px;
-        }
-
-        &:not(.is-ready) .home-expertise-card + .home-expertise-card {
-            margin-left: 16px;
-        }
-
-        .home-expertise-card-media {
-            height: 133px;
-        }
-
-        .home-expertise-card-body {
-            gap: 12px;
-            padding: 14px 9px 9px;
-        }
-
-        .home-expertise-card-copy {
-            gap: 8px;
-            min-height: 0;
-        }
-
-        // Figma: Inter Medium 16 / 140%.
-        .home-expertise-card-title {
-            font-size: 16px;
-            font-weight: 500;
-            line-height: 1.4;
-            letter-spacing: 0;
-        }
-
-        // Figma: Inter 14 / 140%, clipped to 2 lines with "…".
-        .home-expertise-card-text {
-            display: -webkit-box;
-            overflow: hidden;
-            font-size: 14px;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-        }
-
-        // Figma chips are scaled down to ~7px; 9px keeps them readable.
-        .home-expertise-chips {
-            gap: 2.3px;
-        }
-
-        .home-expertise-chip {
-            padding: 2px 6px;
-            font-size: 9px;
-        }
-
-        .home-expertise-pager {
-            margin-left: -3px; // Chevron sits ~3px inside its 14px box.
-        }
-
-        .home-expertise-nav {
-            width: 14px;
-            height: 14px;
-        }
-
-        .home-expertise-fraction {
-            font-size: 14px;
-        }
-    }
-
-    // ---------- Reduced motion ----------
-
-    @media (prefers-reduced-motion: reduce) {
-        .home-expertise-card-image {
-            transition: none;
-        }
-
-        .home-expertise-card:hover .home-expertise-card-image {
-            transform: none;
+        .home-expertise-media {
+            aspect-ratio: 328 / 207;
         }
     }
 }

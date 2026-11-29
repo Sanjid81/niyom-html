@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared › Teal CTA band. Fields arrive in $args.
- * Styles: src/styles/components/shared/_cta-band.scss · Docs: components/Shared/README.md
+ * Styles: src/styles/components/shared/cta-band.scss · Docs: components/Shared/README.md
  *
  * Research Teal band with a faint network image: label and large white
  * heading on the left, up to two buttons on the right (white "inverse" and

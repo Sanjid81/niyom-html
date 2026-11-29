@@ -1,11 +1,4 @@
-// =====================================================================
-// Home Contact — Figma "Warm gallery — Research contact"
-// Desktop 270:1606 (1920 wide, 100/120 padding, 700px info column,
-// 160px gap, #FAFAFA form panel) · Mobile 278:2702 (360 wide, 56/16).
-// Markup: components/Home/contact.php
-// Form:   Contact Form 7 "Home – Research Enquiry" (classes niyom-form,
-//         niyom-field…); CF7 output is styled here, scoped to the section.
-// =====================================================================
+
 
 // Icons as data URIs (Figma arrow-down 20 and the button arrow).
 $contact-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 4.16667V15.8333M15.8333 10L10 15.8333L4.16667 10' stroke='%230B3A53' stroke-opacity='0.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -467,7 +460,7 @@ $contact-arrow-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
         .niyom-form-submit {
             width: 100%;
             min-height: 40px;
-            padding: 8px 24px;
+            padding: 8px 22px;
             font-size: 14px;
 
             &::after {

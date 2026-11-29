@@ -2,7 +2,7 @@
 /**
  * Events & Partnerships › Institutional collaborations markup. Fields
  * arrive in $args (see inc/blocks/events-hub-block.php).
- * Styles: src/styles/components/events-hub/_partners.scss
+ * Styles: src/styles/components/events-hub/partners.scss
  *
  * Intro left; partner logo tiles right. A tile shows the logo, or the
  * partner name when there is no logo. Each part prints only when it has content.

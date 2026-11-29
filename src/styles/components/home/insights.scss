@@ -1,11 +1,7 @@
-// =====================================================================
-// Home Insights — Figma "Home — Desktop › Insights" (182:677, 1920 wide,
-// 140/80 padding, 4 × 425px cards) and "Home — Mobile › Insights"
-// (276:1898, 360 wide, cards 260px in a horizontal scroll).
-// Markup: components/Home/insights.php
-// =====================================================================
+
 
 .home-insights {
+    overflow: hidden;
     background: var(--color-subtle-bg);
 
     .home-insights-inner {
@@ -55,17 +51,40 @@
 
     // ---------- Cards ----------
 
-    .home-insights-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 20px;
+    // Slider on every device. Swiper sets the gap (spaceBetween); card
+    // widths are set here (slidesPerView: "auto").
+    .home-insights-slider {
+        width: 100%;
     }
 
+    .home-insights-grid {
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+
+    // No-JS fallback: plain sideways scroll with snap.
+    .home-insights-slider:not(.swiper-initialized) .home-insights-grid {
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    // Desktop: 4 cards visible (3 × 20px gaps).
     .home-insights-card {
         display: flex;
+        flex: 0 0 auto;
         flex-direction: column;
         gap: 20px;
+        width: calc((100% - 60px) / 4);
+        height: auto;
         min-width: 0;
+        scroll-snap-align: start;
     }
 
     .home-insights-media {
@@ -169,7 +188,7 @@
         }
     }
 
-    // Tablet: 2 × 2 grid.
+    // Tablet: ~2.5 cards visible so the next one peeks in.
     @include breakpoint-max(xl) {
         .home-insights-inner {
             gap: 48px;
@@ -177,9 +196,8 @@
             padding-bottom: 112px;
         }
 
-        .home-insights-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 48px 20px;
+        .home-insights-card {
+            width: calc((100% - 40px) / 2.5);
         }
     }
 
@@ -228,27 +246,22 @@
             font-size: 14px;
         }
 
-        // Horizontal scroll with snap, edge to edge.
-        .home-insights-grid {
-            display: flex;
+        // Cards run edge to edge: the slider overflows into the 16px
+        // side padding (section clips it).
+        .home-insights-slider {
+            overflow: visible;
+        }
+
+        .home-insights-slider:not(.swiper-initialized) .home-insights-grid {
             gap: 16px;
             margin: 0 -16px;
             padding: 0 16px;
-            overflow-x: auto;
-            overscroll-behavior-x: contain;
-            scroll-snap-type: x mandatory;
             scroll-padding: 0 16px;
-            scrollbar-width: none;
-
-            &::-webkit-scrollbar {
-                display: none;
-            }
         }
 
         .home-insights-card {
-            flex: 0 0 260px;
+            width: 260px;
             gap: 12px;
-            scroll-snap-align: start;
         }
 
         .home-insights-media {
@@ -258,6 +271,8 @@
         .home-insights-body,
         .home-insights-text {
             gap: 12px;
+            max-width: 240px;
+            width: 100%;
         }
 
         // Mobile cards show category + title only (no date, no link).

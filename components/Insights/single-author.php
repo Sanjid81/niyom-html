@@ -7,7 +7,7 @@
  *
  * Fields: Article details › Author. Empty name / bio fall back to the post
  * author's display name / biographical info.
- * Styles: src/styles/components/insights/_single-author.scss
+ * Styles: src/styles/components/insights/single-author.scss
  *
  * @package niyom
  */

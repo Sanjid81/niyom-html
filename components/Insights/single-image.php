@@ -3,7 +3,7 @@
  * Insight article › Featured image + caption. $args: post_id.
  * Figma: 03 — Article Image (303:8346). 1680 × 720 image, caption 16px below
  * (Inter Medium 14, Deep Ink 50%). No featured image = no section.
- * Styles: src/styles/components/insights/_single-header.scss
+ * Styles: src/styles/components/insights/single-header.scss
  *
  * @package niyom
  */

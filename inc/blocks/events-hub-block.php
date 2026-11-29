@@ -37,7 +37,7 @@ use Carbon_Fields\Field;
  * Figma: 02 — Hero (303:6381). Label; H1 + paragraph left, two "quick
  * enquiry" links right; wide image below. The hidden "Hero facts" row in
  * Figma is not built.
- * Markup: components/EventsHub/hero.php · Styles: src/styles/components/events-hub/_hero.scss
+ * Markup: components/EventsHub/hero.php · Styles: src/styles/components/events-hub/hero.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -118,7 +118,7 @@ add_action('carbon_fields_register_fields', function () {
  * category. In the browser the tabs compare each event's (end) date with
  * today, and the pills filter by category. Pills are built from the
  * categories used by the events. Without JavaScript every event is shown.
- * Markup: components/EventsHub/events.php · Styles: src/styles/components/events-hub/_events.scss
+ * Markup: components/EventsHub/events.php · Styles: src/styles/components/events-hub/events.scss
  * JS: src/scripts/components/events-hub.js
  */
 add_action('carbon_fields_register_fields', function () {
@@ -293,7 +293,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 04 — Institutional Collaborations (303:6894). Intro left; 3-column
  * grid of partner logo tiles right. A partner without a logo shows its
  * name in the tile (the Figma "[Partner logo]" placeholder).
- * Markup: components/EventsHub/partners.php · Styles: src/styles/components/events-hub/_partners.scss
+ * Markup: components/EventsHub/partners.php · Styles: src/styles/components/events-hub/partners.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -351,7 +351,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 05 — University & Laboratory Pilots (303:6921). Label + H2;
  * slider of Mist cards (image left, text right), "‹ 01 / 03 ›" pager.
  * Two cards are in view on desktop; the pager counts slider positions.
- * Markup: components/EventsHub/pilots.php · Styles: src/styles/components/events-hub/_pilots.scss
+ * Markup: components/EventsHub/pilots.php · Styles: src/styles/components/events-hub/pilots.scss
  * JS: src/scripts/components/events-hub.js
  */
 add_action('carbon_fields_register_fields', function () {
@@ -445,8 +445,8 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 08 — CTA (303:6603). Teal band with network image, label, white
  * heading and two white buttons (in Figma both are the white "inverse"
  * style, so the second button can be switched from outline to white).
- * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/_cta-band.scss
- * (+ white second button: src/styles/components/events-hub/_cta.scss)
+ * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/cta-band.scss
+ * (+ white second button: src/styles/components/events-hub/cta.scss)
  */
 add_action('carbon_fields_register_fields', function () {
 

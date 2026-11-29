@@ -3,7 +3,7 @@
  * Insights › Card (one <li>). Used by the listing grid, the REST endpoint
  * (niyom/v1/insights) and "Continue reading" on articles.
  * Figma: component "Insights" (91:2055) — image 3:2, "20 Jan, 2026 · CATEGORY",
- * title, KNOW MORE ⟶. Styles: src/styles/components/insights/_card.scss
+ * title, KNOW MORE ⟶. Styles: src/styles/components/insights/card.scss
  *
  * $args: post (WP_Post|int), link_text (string, '' = no link).
  *

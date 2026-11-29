@@ -1,9 +1,4 @@
-// =====================================================================
-// About › Founder Profile — Figma "About NIYOM — Desktop › 04 — Founder Profile"
-// (290:4891, 1920 wide). No mobile About frame in Figma: mobile (≤ 768)
-// follows the Home mobile patterns (276:1785).
-// Markup: components/About/founder.php
-// =====================================================================
+
 
 .about-founder {
     background: var(--color-white);
@@ -197,36 +192,57 @@
         }
     }
 
-    // Tablet: portrait on top, text below.
+    // Tablet: still side by side (portrait 40%), tighter type.
     @include breakpoint-max(lg) {
         .about-founder-inner {
-            flex-direction: column;
-            gap: 48px;
+            gap: 40px;
             padding-top: 96px;
             padding-bottom: 96px;
         }
 
         .about-founder-media {
-            flex: none;
-            width: 100%;
-            max-width: 480px;
+            flex-basis: 40%;
         }
 
         .about-founder-content {
-            flex: none;
-            width: 100%;
+            gap: 28px;
+        }
+
+        .about-founder-lead {
+            font-size: 20px;
+            letter-spacing: 0;
+        }
+
+        .about-founder-label {
+            flex-basis: 112px;
+        }
+
+        .about-founder-row {
+            gap: 16px;
         }
     }
 
-    // Mobile (Home mobile patterns, 360 wide).
+    // Mobile (Home mobile patterns, 360 wide): portrait on top, full width.
     @include breakpoint-max(md) {
         .about-founder-inner {
+            flex-direction: column;
             gap: 32px;
             padding: 56px 16px;
         }
 
         .about-founder-media {
-            max-width: 420px;
+            flex: none;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+        }
+
+        .about-founder-image {
+            object-position: center top;
+        }
+
+        .about-founder-content {
+            flex: none;
+            width: 100%;
         }
 
         .about-founder-content {
@@ -275,10 +291,10 @@
         }
     }
 
-    // Phones: portrait full width.
+    // Phones: Figma portrait ratio.
     @include breakpoint-max(sm) {
         .about-founder-media {
-            max-width: none;
+            aspect-ratio: 680 / 820;
         }
     }
 }

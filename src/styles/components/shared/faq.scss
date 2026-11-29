@@ -94,23 +94,29 @@
         transition: color var(--transition);
     }
 
-    // 24px plus; turns into × when open.
+    // 24px plus; turns into − when open (the vertical stroke, first path
+    // in faq-plus.svg, collapses).
     .shared-faq-icon {
         display: flex;
         flex-shrink: 0;
         width: 24px;
         height: 24px;
         color: var(--color-teal);
-        transition: transform 0.3s ease;
 
         svg {
             width: 100%;
             height: 100%;
         }
+
+        path:first-child {
+            transform-origin: center;
+            transform-box: fill-box;
+            transition: transform 0.3s ease;
+        }
     }
 
-    .shared-faq-item.is-open .shared-faq-icon {
-        transform: rotate(45deg);
+    .shared-faq-item.is-open .shared-faq-icon path:first-child {
+        transform: scaleY(0);
     }
 
     // Answer sits 16px under the question (28px row padding - 12px).

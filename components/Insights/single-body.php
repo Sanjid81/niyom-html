@@ -10,11 +10,11 @@
  *              a collapsible box on tablet/mobile. JS highlights the
  *              current section (src/scripts/components/insights.js).
  *   Share      Facebook, LinkedIn, X, email (plain share links) + copy link.
- *   Content    the post content (Gutenberg blocks, styled in _single-body.scss),
+ *   Content    the post content (Gutenberg blocks, styled in single-body.scss),
  *              then Insight Tags as pills and the references list.
  *   Rail       "Related service" box (Article details › Related service).
  *
- * Styles: src/styles/components/insights/_single-body.scss
+ * Styles: src/styles/components/insights/single-body.scss
  *
  * @package niyom
  */

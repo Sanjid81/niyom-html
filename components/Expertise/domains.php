@@ -2,7 +2,7 @@
 /**
  * Expertise › Scientific domains & specialisations. Fields arrive in $args
  * (see inc/blocks/expertise-block.php).
- * Styles: src/styles/components/expertise/_domains.scss
+ * Styles: src/styles/components/expertise/domains.scss
  *
  * Intro (label, H2, text) left; groups right, each a teal label over tag
  * pills (shared .shared-tags / .shared-tag, sized up for this section).

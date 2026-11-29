@@ -30,9 +30,11 @@
     }
 
     &--footer {
+        // Fixed 173 × 64 on every device.
         .brand-mark {
+            width: 173px;
             height: 64px;
-            max-width: 280px;
+            max-width: none;
         }
 
         .brand-text {

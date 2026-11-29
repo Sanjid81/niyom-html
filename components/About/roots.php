@@ -21,7 +21,7 @@ $text      = niyom_rich_text($args['roots_text'] ?? '');
 $facts = [];
 foreach ((array) ($args['roots_facts'] ?? []) as $fact) {
     $label = trim($fact['label'] ?? '');
-    $value = niyom_inline_text($fact['value'] ?? '');
+    $value = niyom_inline_text($fact['text'] ?? '');
     if ($label !== '' || $value !== '') {
         $facts[] = ['label' => $label, 'value' => $value];
     }

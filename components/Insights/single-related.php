@@ -4,7 +4,7 @@
  * Figma: 07 — Related Articles (303:8443). Label + H2 left, ALL INSIGHTS ⟶
  * right; 4 cards (same card as the listing grid): same category first,
  * then the newest insights. Texts: Insights › Article Settings.
- * Styles: src/styles/components/insights/_single-related.scss + _card.scss
+ * Styles: src/styles/components/insights/single-related.scss + card.scss
  *
  * @package niyom
  */

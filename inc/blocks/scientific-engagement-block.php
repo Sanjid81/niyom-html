@@ -111,7 +111,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 03 — Introduction (294:7342). Label + large statement left,
  * paragraph right.
- * Markup: components/Shared/intro.php · Styles: src/styles/components/shared/_intro.scss
+ * Markup: components/Shared/intro.php · Styles: src/styles/components/shared/intro.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -148,7 +148,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 04 — Engagement Formats (294:7348). Warm off-white section: label,
  * heading and a row of white cards (image, number, title, text, tags).
  * Markup: components/ScientificEngagement/formats.php
- * Styles: src/styles/components/scientific-engagement/_formats.scss
+ * Styles: src/styles/components/scientific-engagement/formats.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -493,7 +493,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 07 — Resources & Event Recaps (294:7575). Intro (label + heading
  * left, note right) and resource cards: image, type · date, title, text, link.
  * Markup: components/ScientificEngagement/resources.php
- * Styles: src/styles/components/scientific-engagement/_resources.scss
+ * Styles: src/styles/components/scientific-engagement/resources.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -617,7 +617,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 08 — CTA (303:8270). Teal band with network image, label, white
  * heading and a white button.
- * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/_cta-band.scss
+ * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/cta-band.scss
  */
 add_action('carbon_fields_register_fields', function () {
 

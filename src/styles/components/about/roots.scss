@@ -1,11 +1,4 @@
-// =====================================================================
-// About › Bangladesh Roots & International Positioning — Figma
-// "08 — Bangladesh Roots & International Positioning" (290:4995, 1920 wide:
-// image 800 × 640 left, 120 gap, text column 760 right).
-// No mobile About frame in Figma: mobile follows Home — Mobile 360 patterns
-// (16px sides, image then text, facts stacked).
-// Markup: components/About/roots.php
-// =====================================================================
+
 
 .about-roots {
     background: var(--color-subtle-bg);
@@ -114,14 +107,22 @@
         }
     }
 
+    // Laptop / tablet: image on top (wide crop), text below. Side by side
+    // the heading runs to 4+ lines below 1200.
     @include breakpoint-max(xl) {
         .about-roots-inner {
-            gap: 56px;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 48px;
             padding-top: 100px;
             padding-bottom: 100px;
         }
 
+        .about-roots-media {
+            aspect-ratio: 16 / 9;
+        }
+
         .about-roots-content {
+            max-width: 800px;
             gap: 28px;
         }
 
@@ -130,17 +131,10 @@
         }
     }
 
-    // Tablet: image on top (Figma ratio), text below.
     @include breakpoint-max(lg) {
         .about-roots-inner {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 48px;
             padding-top: 80px;
             padding-bottom: 80px;
-        }
-
-        .about-roots-content {
-            max-width: 760px;
         }
     }
 
@@ -149,6 +143,10 @@
         .about-roots-inner {
             gap: 32px;
             padding: 56px 16px;
+        }
+
+        .about-roots-media {
+            aspect-ratio: 800 / 640;
         }
 
         .about-roots-content {

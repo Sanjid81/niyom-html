@@ -2,11 +2,11 @@
 /**
  * Scientific Engagement › Resources & event recaps. Fields arrive in $args
  * (see inc/blocks/scientific-engagement-block.php).
- * Styles: src/styles/components/scientific-engagement/_resources.scss
+ * Styles: src/styles/components/scientific-engagement/resources.scss
  *
  * Intro (label + heading left, short note right) and a row of cards:
  * image, type · date, title, text and a "Read more" link. When a card has a
- * link, the title link stretches over the whole card.
+ * link, the whole card is one <a>.
  * Each part prints only when its field has content.
  *
  * @package niyom
@@ -73,10 +73,18 @@ if (!$has_intro && !$cards) {
             <ul class="se-resources-grid">
                 <?php foreach ($cards as $card) :
                     $has_link = $card['link'] !== '';
-                    // The title carries the card link; without a title, "Read more" does.
-                    $more_is_link = $has_link && !$card['title'];
+                    // A link can't sit inside the card link: keep the text, drop the <a>.
+                    if ($has_link && $card['text']) {
+                        $card['text'] = preg_replace('#</?a\b[^>]*>#i', '', $card['text']);
+                    }
                     ?>
                     <li class="se-resources-card<?php echo $has_link ? ' is-linked' : ''; ?>">
+                        <?php if ($has_link) : ?>
+                            <a class="se-resources-card-inner" <?php echo niyom_link_attrs($card['link'], $card['new_tab']); ?>>
+                        <?php else : ?>
+                            <div class="se-resources-card-inner">
+                        <?php endif; ?>
+
                         <?php if ($card['image']) : ?>
                             <div class="se-resources-media">
                                 <img class="se-resources-image" src="<?php echo esc_url($card['image']); ?>" alt="<?php echo esc_attr($card['image_alt']); ?>" loading="lazy" decoding="async">
@@ -95,13 +103,7 @@ if (!$has_intro && !$cards) {
                         <?php endif; ?>
 
                         <?php if ($card['title']) : ?>
-                            <h3 class="se-resources-title heading-five">
-                                <?php if ($has_link) : ?>
-                                    <a class="se-resources-link" <?php echo niyom_link_attrs($card['link'], $card['new_tab']); ?>><?php echo $card['title']; // Escaped in niyom_inline_text(). ?></a>
-                                <?php else : ?>
-                                    <?php echo $card['title']; // Escaped in niyom_inline_text(). ?>
-                                <?php endif; ?>
-                            </h3>
+                            <h3 class="se-resources-title heading-five"><?php echo $card['title']; // Escaped in niyom_inline_text(). ?></h3>
                         <?php endif; ?>
 
                         <?php if ($card['text']) : ?>
@@ -109,16 +111,14 @@ if (!$has_intro && !$cards) {
                         <?php endif; ?>
 
                         <?php if ($has_link && $card['link_text'] !== '') : ?>
-                            <?php if ($more_is_link) : ?>
-                                <a class="link-arrow se-resources-more se-resources-link" <?php echo niyom_link_attrs($card['link'], $card['new_tab']); ?>>
-                            <?php else : ?>
-                                <span class="link-arrow se-resources-more" aria-hidden="true">
-                            <?php endif; ?>
+                            <span class="link-arrow se-resources-more">
                                 <span><?php echo esc_html($card['link_text']); ?></span>
                                 <?php echo niyom_icon('arrow-right', 'link-arrow-icon link-arrow-icon--lg'); ?>
                                 <?php echo niyom_icon('arrow-right-sm', 'link-arrow-icon link-arrow-icon--sm'); ?>
-                            <?php echo $more_is_link ? '</a>' : '</span>'; ?>
+                            </span>
                         <?php endif; ?>
+
+                        <?php echo $has_link ? '</a>' : '</div>'; ?>
                     </li>
                 <?php endforeach; ?>
             </ul>

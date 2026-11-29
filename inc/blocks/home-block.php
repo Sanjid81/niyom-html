@@ -210,9 +210,6 @@ add_action('carbon_fields_register_fields', function () {
                 ->set_default_value('NIYOM’s public expertise catalogue should reflect only methods, tools and domains that can be supported by verified experience and evidence.')
                 ->set_help_text(__('Shown to the right of the heading. Paragraphs, line breaks, links and images all work.', 'niyom')),
 
-            Field::make('rich_text', 'wwd_intro_mobile', __('Intro Text on Mobile (optional)', 'niyom'))
-                ->set_default_value('Three connected areas of practice, each held to the same standard of rigor, transparency and reproducibility.')
-                ->set_help_text(__('Used up to 768px wide. If empty, the intro text above is used.', 'niyom')),
 
             Field::make('complex', 'wwd_items', __('Areas', 'niyom'))
                 ->set_layout('tabbed-horizontal')
@@ -291,22 +288,19 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Home Expertise block (Carbon Fields).
  *
- * Figma: Home — Desktop › Expertise (182:541), Home — Mobile › Expertise (276:1839).
- * Intro (eyebrow, heading, text, button) on Deep Ink with a faint background
- * image, plus a card slider filled from the "Expertise" post type
- * (title, excerpt, featured image, Expertise Tags as chips).
+ * Deep Ink section with a faint background image: intro (eyebrow, heading,
+ * text, button) on the left, one large image on the right.
  *
  * Markup: components/Home/expertise.php
  * Styles: src/styles/components/home/expertise.scss
- * Slider: src/scripts/components/home-expertise.js
  *
  */
 add_action('carbon_fields_register_fields', function () {
 
     Block::make('niyom_home_expertise', __('Home Expertise', 'niyom'))
-        ->set_description(__('Dark section with intro text and a slider of Expertise posts.', 'niyom'))
+        ->set_description(__('Dark section with intro text on the left and a large image on the right.', 'niyom'))
         ->set_icon('welcome-learn-more')
-        ->set_keywords([__('expertise', 'niyom'), __('slider', 'niyom'), __('cards', 'niyom')])
+        ->set_keywords([__('expertise', 'niyom'), __('image', 'niyom')])
         ->set_category('niyom-home', __('Niyom — Home', 'niyom'), 'admin-home')
         ->set_mode('both')
         ->add_fields([
@@ -341,26 +335,16 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('checkbox', 'expertise_button_new_tab', __('Open in new tab', 'niyom'))
                 ->set_width(20),
 
-            // ---------- Cards ----------
-            Field::make('separator', 'expertise_sep_cards', __('Expertise Cards', 'niyom')),
+            // ---------- Image ----------
+            Field::make('separator', 'expertise_sep_image', __('Image', 'niyom')),
 
-            Field::make('html', 'expertise_cards_info')
-                ->set_html('<p>' . esc_html__('Cards come from Expertise posts (title, excerpt, featured image and Expertise Tags). With no published posts the slider is hidden.', 'niyom') . '</p>'),
+            Field::make('image', 'expertise_image', __('Image', 'niyom'))
+                ->set_value_type('url')
+                ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-computational-biosciences.jpg')
+                ->set_help_text(__('Shown on the right (880 × 560 on desktop). Leave empty to hide it.', 'niyom')),
 
-            Field::make('text', 'expertise_count', __('Number of cards to show', 'niyom'))
-                ->set_attribute('type', 'number')
-                ->set_attribute('min', '1')
-                ->set_attribute('max', '24')
-                ->set_default_value('6')
-                ->set_width(50),
-
-            Field::make('select', 'expertise_order', __('Order', 'niyom'))
-                ->set_options([
-                    'menu_order' => __('Manual order (Page Attributes › Order)', 'niyom'),
-                    'date'       => __('Newest first', 'niyom'),
-                ])
-                ->set_default_value('menu_order')
-                ->set_width(50),
+            Field::make('text', 'expertise_image_alt', __('Image description (alt text)', 'niyom'))
+                ->set_default_value('Microscope beside a tablet showing plant cell imagery'),
         ])
         ->set_render_callback(function ($fields) {
             get_template_part('components/Home/expertise', null, $fields);
@@ -623,7 +607,7 @@ add_action('carbon_fields_register_fields', function () {
  * Markup: components/Home/global.php · Styles: src/styles/components/home/global.scss
  *
  * Left: eyebrow, heading, text, button. Right: globe image, or an optional
- * looping video (the image is then its poster and the reduced-motion fallback).
+ * continuously looping video (the image is then its poster).
  * Empty fields are not shown.
  *
  */
@@ -671,7 +655,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('file', 'global_video', __('Video (optional)', 'niyom'))
                 ->set_type(['video'])
                 ->set_value_type('url')
-                ->set_help_text(__('MP4, same shape as the image. Plays muted on a loop. Visitors who prefer reduced motion see the image instead.', 'niyom')),
+                ->set_help_text(__('MP4, same shape as the image (about 1244 × 738). Plays muted and loops continuously; the image shows while it loads.', 'niyom')),
         ])
         ->set_render_callback(function ($fields) {
             get_template_part('components/Home/global', null, $fields);

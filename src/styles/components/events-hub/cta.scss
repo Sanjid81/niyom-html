@@ -1,0 +1,14 @@
+
+// =====================================================================
+
+.eh-cta {
+    &.eh-cta--white-buttons .shared-cta-band-button.btn--inverse-outline {
+        border-color: transparent;
+        background: var(--color-white);
+        color: var(--color-ink);
+
+        &:hover {
+            background: var(--color-mist);
+        }
+    }
+}

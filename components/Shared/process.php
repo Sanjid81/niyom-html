@@ -2,7 +2,7 @@
 /**
  * Shared › Process section (numbered step cards, e.g. "From enquiry to
  * handover in four steps."). Fields arrive in $args.
- * Styles: src/styles/components/shared/_process.scss · Docs: components/Shared/README.md
+ * Styles: src/styles/components/shared/process.scss · Docs: components/Shared/README.md
  *
  * Intro (label + heading left, paragraph right) and a row of white step
  * cards: number, title, text. Each part prints only when its field has content.

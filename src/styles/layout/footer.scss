@@ -24,7 +24,7 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 48px;
-        padding: 0 40px; // Figma: top row 1680 inside the 1760 bottom row.
+        // padding: 0 40px; // Figma: top row 1680 inside the 1760 bottom row.
     }
 
     .site-footer-columns {
@@ -253,9 +253,17 @@
             }
         }
 
+        // Plus / minus icon: 16 × 16.
         .site-footer-pm {
             display: block;
             flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+
+            &::before,
+            &::after {
+                width: 16px;
+            }
         }
 
         .site-footer-links {

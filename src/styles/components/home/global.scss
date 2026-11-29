@@ -150,10 +150,4 @@
         }
     }
 
-    // Reduced motion: no autoplaying video, show the still image.
-    @media (prefers-reduced-motion: reduce) {
-        .home-global-media.has-video .home-global-image + .home-global-video {
-            display: none;
-        }
-    }
 }

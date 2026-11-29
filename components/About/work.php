@@ -2,8 +2,9 @@
 /**
  * About "Publications, Tools & Contributions" section. Fields arrive in $args (see inc/blocks/about-work.php).
  *
- * Intro (eyebrow, heading) and a table: Type / Title / Venue / year, with a
- * "Download" link when the row has a file. On mobile each row stacks.
+ * Intro (eyebrow, heading) and a table: Type / Title / Venue / year / Download.
+ * Download shows when its label is set: a link when the row has a file,
+ * otherwise plain text with the same look. On mobile each row stacks.
  * Each part prints only when its field has content.
  *
  * @package niyom
@@ -29,10 +30,6 @@ foreach ((array) ($args['work_rows'] ?? []) as $row) {
         'file'  => trim($row['file'] ?? ''),
         'label' => trim($row['download_label'] ?? ''),
     ];
-
-    if ($item['label'] === '') {
-        $item['label'] = __('Download', 'niyom');
-    }
 
     if ($item['type'] !== '' || $item['title'] || $item['venue'] !== '' || $item['file'] !== '') {
         $rows[] = $item;
@@ -85,14 +82,17 @@ $uid = wp_unique_id('about-work-');
                         <span class="about-work-cell about-work-cell--type<?php echo $row['type'] === '' ? ' is-empty' : ''; ?>" role="cell"><?php echo esc_html($row['type']); ?></span>
                         <span class="about-work-cell about-work-cell--title<?php echo $row['title'] ? '' : ' is-empty'; ?>" role="cell"><?php echo $row['title']; // Escaped in niyom_inline_text(). ?></span>
                         <span class="about-work-cell about-work-cell--venue<?php echo $row['venue'] === '' ? ' is-empty' : ''; ?>" role="cell"><?php echo esc_html($row['venue']); ?></span>
-                        <span class="about-work-cell about-work-cell--action<?php echo $row['file'] === '' ? ' is-empty' : ''; ?>" role="cell">
-                            <?php if ($row['file'] !== '') : ?>
-                                <a class="about-work-download" href="<?php echo esc_url($row['file']); ?>" download>
+                        <span class="about-work-cell about-work-cell--action<?php echo $row['label'] === '' ? ' is-empty' : ''; ?>" role="cell">
+                            <?php if ($row['label'] !== '') :
+                                // With a file: a download link. Without: same look, not clickable (as in Figma).
+                                $tag = $row['file'] !== '' ? 'a' : 'span';
+                                ?>
+                                <<?php echo $tag; ?> class="about-work-download<?php echo $tag === 'span' ? ' is-disabled' : ''; ?>"<?php echo $tag === 'a' ? ' href="' . esc_url($row['file']) . '" download' : ''; ?>>
                                     <?php if ($icon) : ?>
                                         <span class="about-work-download-icon" aria-hidden="true"><?php echo niyom_media_icon($icon, 'about-work-download-svg'); ?></span>
                                     <?php endif; ?>
                                     <span class="about-work-download-label"><?php echo esc_html($row['label']); ?></span>
-                                </a>
+                                </<?php echo $tag; ?>>
                             <?php endif; ?>
                         </span>
                     </div>

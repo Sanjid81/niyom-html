@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared › Cards section (e.g. "What you receive at handover"). Fields arrive in $args.
- * Styles: src/styles/components/shared/_cards.scss · Docs: components/Shared/README.md
+ * Styles: src/styles/components/shared/cards.scss · Docs: components/Shared/README.md
  *
  * Intro (label + heading left, paragraph right) and a 3-column grid of Mist
  * cards: icon, title, text. Each part prints only when its field has content.

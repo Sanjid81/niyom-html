@@ -2,7 +2,7 @@
 /**
  * Research Support › Deliverables and boundaries.
  * Fields arrive in $args (see inc/blocks/research-support-block.php).
- * Styles: src/styles/components/research-support/_deliverables.scss
+ * Styles: src/styles/components/research-support/deliverables.scss
  *
  * Left: label, heading and a list of deliverables (title, text).
  * Right: Mist box with a label, heading, text and a dashed list.

@@ -4,7 +4,7 @@
  * Figma: Insights › 02 — Hero (303:7341). Label; H1 left (777px), paragraph
  * right (570px), bottom-aligned. The hidden buttons and "Hero facts" row
  * in Figma are not built.
- * Styles: src/styles/components/insights/_hero.scss
+ * Styles: src/styles/components/insights/hero.scss
  *
  * @package niyom
  */

@@ -112,7 +112,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 03 — Introduction (294:8091). Label + large statement left,
  * paragraph right.
- * Markup: components/Shared/intro.php · Styles: src/styles/components/shared/_intro.scss
+ * Markup: components/Shared/intro.php · Styles: src/styles/components/shared/intro.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -149,7 +149,7 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: 04 — Capabilities (294:8423). Intro column left; numbered rows
  * with title, text and tags right.
  * Markup: components/ComputationalBiosciences/areas.php
- * Styles: src/styles/components/computational-biosciences/_areas.scss
+ * Styles: src/styles/components/computational-biosciences/areas.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -256,7 +256,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 05 — Deliverables, Documentation & Handover (296:8492). Intro and
  * six Mist cards (icon, title, text) in three columns.
- * Markup: components/Shared/cards.php · Styles: src/styles/components/shared/_cards.scss
+ * Markup: components/Shared/cards.php · Styles: src/styles/components/shared/cards.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -363,7 +363,7 @@ add_action('carbon_fields_register_fields', function () {
 // =====================================================================
 /**
  * Figma: "Engagement process" (296:8550). Intro and four numbered step cards.
- * Markup: components/Shared/process.php · Styles: src/styles/components/shared/_process.scss
+ * Markup: components/Shared/process.php · Styles: src/styles/components/shared/process.scss
  */
 add_action('carbon_fields_register_fields', function () {
 
@@ -451,7 +451,7 @@ add_action('carbon_fields_register_fields', function () {
 // =====================================================================
 /**
  * Figma: 07 — FAQs (296:8579). Heading left, accordion right.
- * Markup: components/Shared/faq.php · Styles: src/styles/components/shared/_faq.scss
+ * Markup: components/Shared/faq.php · Styles: src/styles/components/shared/faq.scss
  * Script: src/scripts/components/shared-faq.js
  */
 add_action('carbon_fields_register_fields', function () {
@@ -537,7 +537,7 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Figma: 08 — CTA (296:8627). Teal band with network image, label, white
  * heading and a white button.
- * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/_cta-band.scss
+ * Markup: components/Shared/cta-band.php · Styles: src/styles/components/shared/cta-band.scss
  */
 add_action('carbon_fields_register_fields', function () {
 

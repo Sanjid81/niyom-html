@@ -2,7 +2,7 @@
 /**
  * Expertise › Selected publications. Fields arrive in $args
  * (see inc/blocks/expertise-block.php).
- * Styles: src/styles/components/expertise/_publications.scss
+ * Styles: src/styles/components/expertise/publications.scss
  *
  * Label + H2; bordered cards two per row: type label, title, citation line
  * and a "View publication ⟶" link. Without a link the label is shown as

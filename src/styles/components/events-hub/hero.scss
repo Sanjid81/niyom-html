@@ -54,7 +54,7 @@
     .eh-hero-title {
         margin: 0;
         font-family: var(--font-heading);
-        font-size: clamp(48px, 3.3333vw, 64px);
+        font-size: clamp(48px, 3.3334vw, 64px); // 3.3334 so 1920 hits exactly 64px.
         font-weight: 400;
         line-height: 1;
         letter-spacing: -0.04em;

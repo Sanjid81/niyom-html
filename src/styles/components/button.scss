@@ -11,7 +11,7 @@
     justify-content: center;
     gap: 10px;
     min-height: 56px;
-    padding: 16px 24px;
+    padding: 15px 23px;
     border: 1px solid transparent;
     border-radius: var(--radius);
     font-family: var(--font-mono);
@@ -54,6 +54,8 @@
         font-size: 14px;
         white-space: normal;
         text-align: left;
+         min-height: 40px;
+        padding: 6px 23px;
 
         .btn-arrow--lg {
             display: none;
@@ -67,7 +69,7 @@
     // Size M (48px) — header button.
     &--m {
         min-height: 48px;
-        padding: 12px 24px;
+        padding: 10px 24px;
     }
 
     // Research Teal → Deep Ink on hover.
@@ -78,6 +80,8 @@
         &:hover {
             background: var(--color-primary-dark);
         }
+        //  min-height: 40px;
+        // padding: 6px 23px;
     }
 
     // White, teal border → Mist on hover.
@@ -96,9 +100,12 @@
         background: var(--color-white);
         color: var(--color-ink);
 
+
         &:hover {
             background: var(--color-mist);
         }
+        //  min-height: 40px;
+        // padding: 4px 23px;
     }
 
     // On dark: transparent, white border → white 10% on hover.

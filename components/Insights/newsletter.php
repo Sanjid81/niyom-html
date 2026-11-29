@@ -6,7 +6,7 @@
  * email field + SUBSCRIBE and a small note right.
  * Form: Contact Form 7 "Newsletter" (classes newsletter-form, newsletter-input,
  * newsletter-submit), rendered from the shortcode field.
- * Styles: src/styles/components/insights/_newsletter.scss
+ * Styles: src/styles/components/insights/newsletter.scss
  *
  * @package niyom
  */

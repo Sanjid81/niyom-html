@@ -2,7 +2,7 @@
 /**
  * Scientific Engagement › Engagement formats. Fields arrive in $args
  * (see inc/blocks/scientific-engagement-block.php).
- * Styles: src/styles/components/scientific-engagement/_formats.scss
+ * Styles: src/styles/components/scientific-engagement/formats.scss
  *
  * Warm off-white section: label + heading, then a row of white cards:
  * image, number, title, text and "Suitable for:" tag pills.

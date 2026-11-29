@@ -87,7 +87,7 @@
         line-height: 22px;
     }
 
-    // Same offsets as the article column in _single-body.scss.
+    // Same offsets as the article column in single-body.scss.
     @media (max-width: 1600px) {
         .article-author-inner {
             padding: 80px var(--container-padding) 80px calc(var(--container-padding) + 320px);

@@ -6,7 +6,7 @@ these field names**, then render it with
 `get_template_part('components/Shared/<name>', null, $fields);`.
 
 Styles live in `src/styles/components/shared/_<name>.scss` (already imported via
-`shared/_index.scss`). Empty fields are never printed. First used on the
+`shared/index.scss`). Empty fields are never printed. First used on the
 Computational Biosciences page (`inc/blocks/computational-biosciences-block.php`):
 copy a block from there and change the defaults, block id, title and category.
 
@@ -17,7 +17,7 @@ copy a block from there and change the defaults, block id, title and category.
 | Process | `process.php` | CB "Engagement process" 296:8550 (Step Card 281:51) | Intro + white numbered step cards, **no icons** |
 | FAQ | `faq.php` | "07 — FAQs" (CB 296:8579, RS 296:9081) | Accordion, JS in `src/scripts/components/shared-faq.js` |
 | CTA band | `cta-band.php` | "08 — CTA" (symbol 303:8294) | Teal band, network image, up to 2 white buttons |
-| Tag pills (CSS only) | `_tag.scss` | Tag 281:35 | `<ul class="shared-tags"><li class="shared-tag">…</li></ul>` |
+| Tag pills (CSS only) | `tag.scss` | Tag 281:35 | `<ul class="shared-tags"><li class="shared-tag">…</li></ul>` |
 
 Other reusable sections that are **not** in this folder:
 

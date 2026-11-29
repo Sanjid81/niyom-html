@@ -1,7 +1,7 @@
 <?php
 /**
  * Shared › FAQ accordion. Fields arrive in $args.
- * Styles: src/styles/components/shared/_faq.scss
+ * Styles: src/styles/components/shared/faq.scss
  * Script: src/scripts/components/shared-faq.js (open / close)
  * Docs:   components/Shared/README.md
  *
