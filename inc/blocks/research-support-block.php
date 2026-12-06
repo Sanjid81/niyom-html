@@ -82,12 +82,11 @@ add_action('carbon_fields_register_fields', function () {
             // ---------- Secondary button (outline) ----------
             Field::make('separator', 'hero_sep_secondary', __('Secondary Button', 'niyom')),
 
+            // Empty by default (removed from the design); fill both to show it.
             Field::make('text', 'hero_secondary_text', __('Button Text', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('Book a consultation'),
+                ->set_width(40),
             Field::make('text', 'hero_secondary_link', __('Button Link', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('/work-with-us/'),
+                ->set_width(40),
             Field::make('checkbox', 'hero_secondary_new_tab', __('Open in new tab', 'niyom'))
                 ->set_width(20),
 
@@ -97,7 +96,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'hero_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/research-support/hero-fungal-filaments.jpg')
-                ->set_help_text(__('Wide image under the text, shown 1680 × 620 on desktop (cropped to fit). Use at least 2000 px wide.', 'niyom')),
+                ->set_help_text(__('Size: 1665 × 614 px', 'niyom')),
 
             Field::make('text', 'hero_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('Close-up of fine filaments with small dark spore heads against a warm amber background')
@@ -170,7 +169,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'integrity_bg', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/research-support/areas-bg.jpg')
-                ->set_help_text(__('Shown very faintly (4%) over the Deep Ink colour. Wide image, about 2000 × 1150 px. Leave empty for plain Deep Ink.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 823 px', 'niyom')),
 
             // ---------- Intro ----------
             Field::make('separator', 'integrity_sep_intro', __('Intro', 'niyom')),
@@ -314,7 +313,7 @@ add_action('carbon_fields_register_fields', function () {
 
                     Field::make('image', 'icon', __('Icon', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('Line icon, 80 × 80. SVG recommended: it is shown in Research Teal.', 'niyom')),
+                        ->set_help_text(__('Size: 80 × 80 px', 'niyom')),
 
                     Field::make('text', 'title', __('Title', 'niyom')),
 
@@ -626,7 +625,12 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'cta_band_image', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
-                ->set_help_text(__('Faint pattern under the teal colour (shown at 10%). Use about 2000 px wide. Leave empty for plain teal.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 430 px', 'niyom')),
+
+            Field::make('checkbox', 'cta_band_network', __('Show network animation', 'niyom'))
+                ->set_option_value('yes')
+                ->set_default_value('yes')
+                ->set_help_text(__('Moving dots and lines in the background that react to the mouse (same as the Home Expertise section). Untick to hide.', 'niyom')),
 
             // ---------- Primary button (white) ----------
             Field::make('separator', 'cta_band_sep_primary', __('Primary Button (white)', 'niyom')),

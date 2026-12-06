@@ -35,20 +35,23 @@
         width: 100%;
     }
 
-    // H1 — Inter 64 / 100% / -4%. +13px so Figma's 777px lines don't wrap.
+    // H1 — Inter 64 / 100% / -4%, 777px wide (Figma); it does not shrink,
+    // the paragraph takes the rest of the row.
     .in-hero-title {
-        flex: 0 1 790px;
+        flex: 0 0 777px;
         min-width: 0;
         margin: 0;
         font-size: clamp(48px, 3.3334vw, 64px); // 3.3334 so 1920 hits exactly 64px.
         line-height: 1;
         letter-spacing: -0.04em;
         color: var(--color-ink);
+       
     }
 
-    // Body L — Inter 18 / 140%, Body text.
+    // Body L — Inter 18 / 140%, Body text. Max 570px (Figma).
     .in-hero-text {
-        flex: 0 1 570px;
+        flex: 1 1 0;
+        max-width: 570px;
         min-width: 0;
         font-size: 18px;
         line-height: 1.4;
@@ -70,7 +73,8 @@
         }
 
         .in-hero-title {
-            font-size: 48px;
+            flex: 0 1 777px;
+            font-size: 44px;
             line-height: 1.05;
             letter-spacing: -1.6px;
         }
@@ -96,7 +100,7 @@
         .in-hero-title {
             flex: none;
             max-width: 777px;
-            font-size: 44px;
+            font-size: 38px;
             letter-spacing: -1.2px;
         }
 
@@ -125,7 +129,7 @@
 
         .in-hero-title {
             max-width: none;
-            font-size: 40px;
+            font-size: 36px;
             letter-spacing: -0.4px;
 
             br {
@@ -143,6 +147,15 @@
         .in-hero-title {
             font-size: 36px;
             letter-spacing: -0.36px;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .in-hero-title {
+            font-size: 36px;
+            line-height: 1.05;
+            letter-spacing: -0.4px;
         }
     }
 }

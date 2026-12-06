@@ -129,7 +129,7 @@
         }
 
         .wwu-success-heading {
-            font-size: 56px;
+            font-size: 44px;
             line-height: 1.02;
             letter-spacing: -1.6px;
         }
@@ -204,14 +204,27 @@
 
     @include breakpoint-max(sm) {
         .wwu-success-buttons {
-            flex-direction: column;
-            align-self: stretch;
+            // Stacked, both as wide as the wider button.
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 12px;
+            width: fit-content;
+            max-width: 100%;
+            align-self: flex-start;
         }
 
         .wwu-success-button {
             justify-content: space-between;
             width: 100%;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .wwu-success-heading {
+            font-size: 40px;
+            line-height: 1.05;
+            letter-spacing: -0.4px;
         }
     }
 }

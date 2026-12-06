@@ -74,12 +74,12 @@ $heading_id = wp_unique_id('wwu-enquiry-heading-');
                     </div>
                 <?php endif; ?>
 
-                <?php if ($form) : ?>
+              
+  <?php if ($form) : ?>
                     <div class="wwu-enquiry-form">
                         <?php echo $form; // Contact Form 7 output (escaped by the plugin). ?>
                     </div>
                 <?php endif; ?>
-
             </div>
         <?php endif; ?>
 

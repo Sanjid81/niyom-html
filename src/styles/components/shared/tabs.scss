@@ -1,0 +1,65 @@
+// =====================================================================
+// Smooth tabs — Insights categories (.in-grid-tabs) and Events
+// Upcoming / Past / All (.eh-events-tabs).
+// Script: src/scripts/components/tab-indicator.js adds one sliding
+// underline (.tab-indicator) and .has-tab-indicator; the tabs' own
+// underlines are then hidden. Cards fade in when a tab or filter changes.
+// =====================================================================
+
+.has-tab-indicator {
+    position: relative;
+
+    // Tabs keep their colour change; the line is drawn by the indicator.
+    .in-grid-tab {
+        border-bottom-color: transparent !important;
+    }
+
+    .eh-events-tab::after {
+        display: none;
+    }
+}
+
+.tab-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    pointer-events: none;
+}
+
+.is-tab-indicator-ready .tab-indicator {
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease;
+}
+
+// Cards appear softly after a tab / filter change (also on load).
+@keyframes niyom-tab-fade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.in-grid .in-cards > li,
+.eh-events-list > li {
+    animation: niyom-tab-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .is-tab-indicator-ready .tab-indicator,
+    .in-grid .in-cards > li,
+    .eh-events-list > li {
+        transition: none;
+        animation: none;
+    }
+}

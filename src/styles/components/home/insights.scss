@@ -275,11 +275,14 @@
             width: 100%;
         }
 
-        // Mobile cards show category + title only (no date, no link).
+        // Mobile cards: category, title and the "Know more" link (no date).
         .home-insights-date,
-        .home-insights-dot,
-        .home-insights-link {
+        .home-insights-dot {
             display: none;
+        }
+
+        .home-insights-link {
+            margin-top: 16px;
         }
 
         // Figma: Mobile/Lead Text — Inter Medium 20 / 120%.

@@ -36,7 +36,7 @@ foreach ((array) ($args['wwd_items'] ?? []) as $row) {
 
     $item['has_link'] = $item['link_text'] !== '' && $item['link_url'] !== '';
     $item['has_head'] = $item['number'] !== '' || $item['label'] !== '' || $item['title'];
-    $item['has_body'] = $item['text'] || $item['has_link'];
+    $item['has_body'] = (bool) $item['text'];
 
     if ($item['has_head'] || $item['has_body'] || $item['image']) {
         $items[] = $item;
@@ -119,15 +119,18 @@ $uid = wp_unique_id('home-wwd-');
                                                 </div>
                                             <?php endif; ?>
 
-                                            <?php if ($item['has_link']) : ?>
-                                                <a class="link-arrow home-what-we-do-link" <?php echo niyom_link_attrs($item['link_url'], $item['new_tab']); ?>>
-                                                    <span><?php echo esc_html($item['link_text']); ?></span>
-                                                    <?php echo niyom_icon('arrow-right', 'link-arrow-icon link-arrow-icon--lg'); ?>
-                                                    <?php echo niyom_icon('arrow-right-sm', 'link-arrow-icon link-arrow-icon--sm'); ?>
-                                                </a>
-                                            <?php endif; ?>
+
                                         </div>
                                     </div>
+                                <?php endif; ?>
+
+                                <?php // Outside the accordion panel: the link shows on every card, open or closed. ?>
+                                <?php if ($item['has_link']) : ?>
+                                    <a class="link-arrow home-what-we-do-link" <?php echo niyom_link_attrs($item['link_url'], $item['new_tab']); ?>>
+                                        <span><?php echo esc_html($item['link_text']); ?></span>
+                                        <?php echo niyom_icon('arrow-right', 'link-arrow-icon link-arrow-icon--lg'); ?>
+                                        <?php echo niyom_icon('arrow-right-sm', 'link-arrow-icon link-arrow-icon--sm'); ?>
+                                    </a>
                                 <?php endif; ?>
                             </div>
 

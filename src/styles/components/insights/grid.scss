@@ -215,7 +215,7 @@
     @include breakpoint-max(sm) {
         .in-grid-more-button {
             justify-content: space-between;
-            width: 100%;
+            width: fit-content; // Button as wide as its text.
         }
     }
 }

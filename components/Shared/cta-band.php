@@ -15,6 +15,9 @@ defined('ABSPATH') || exit;
 $eyebrow = trim((string) ($args['cta_band_eyebrow'] ?? ''));
 $heading = niyom_inline_text($args['cta_band_heading'] ?? '');
 $image   = trim((string) ($args['cta_band_image'] ?? ''));
+// Network animation (src/scripts/components/home-expertise.js). On unless the
+// block's checkbox is unticked (callers without the field get it too).
+$network = !array_key_exists('cta_band_network', $args) || !empty($args['cta_band_network']);
 
 // Buttons: primary = white (inverse), secondary = white outline. Need text + link.
 $styles  = ['primary' => 'inverse', 'secondary' => 'inverse-outline'];
@@ -40,6 +43,10 @@ if ($eyebrow === '' && !$heading && !$buttons) {
 <section class="shared-cta-band">
     <?php if ($image) : ?>
         <img class="shared-cta-band-bg" src="<?php echo esc_url($image); ?>" alt="" loading="lazy" decoding="async">
+    <?php endif; ?>
+
+    <?php if ($network) : ?>
+        <canvas class="shared-cta-band-network" aria-hidden="true" data-network-canvas data-dot-color="255, 255, 255"></canvas>
     <?php endif; ?>
 
     <div class="shared-cta-band-inner">

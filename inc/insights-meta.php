@@ -115,7 +115,7 @@ add_action('carbon_fields_register_fields', function () {
                 ->add_fields([
                     Field::make('textarea', 'text', __('Reference', 'niyom'))
                         ->set_rows(2)
-                        ->set_help_text(__('Author(s). Title. Journal or publisher. Year. DOI or URL. Links (<a href="…">) are allowed.', 'niyom')),
+                        ->set_help_text(__('Any text. A URL (https://… or www.…) becomes a link that opens in a new tab. Links (<a href="…">) are allowed too.', 'niyom')),
                 ])
                 ->set_header_template('<%- $_index + 1 %>')
                 ->set_help_text(__('Numbered [1], [2] … in this order. No references = no section.', 'niyom')),
@@ -127,7 +127,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('text', 'insight_author_role', __('Role', 'niyom'))->set_width(50),
             Field::make('image', 'insight_author_photo', __('Photo', 'niyom'))
                 ->set_value_type('url')
-                ->set_help_text(__('Square image, shown as a 140px circle. Empty = a plain circle.', 'niyom')),
+                ->set_help_text(__('Size: 140 × 140 px', 'niyom')),
             Field::make('textarea', 'insight_author_bio', __('Biography', 'niyom'))->set_rows(3),
             Field::make('text', 'insight_author_link_text', __('Link text', 'niyom'))
                 ->set_width(40)
@@ -177,7 +177,8 @@ add_action('carbon_fields_register_fields', function () {
                 ->set_help_text(__('Leave heading, label and buttons empty to hide the band.', 'niyom')),
             Field::make('image', 'niyom_insights_cta_image', __('Background Image', 'niyom'))
                 ->set_value_type('url')
-                ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg'),
+                ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
+                ->set_help_text(__('Size: 1920 × 430 px', 'niyom')),
             Field::make('separator', 'niyom_insights_cta_sep_primary', __('Primary Button (white)', 'niyom')),
             Field::make('text', 'niyom_insights_cta_primary_text', __('Button Text', 'niyom'))
                 ->set_width(40)
@@ -212,7 +213,8 @@ function niyom_insight_meta($post_id, $key)
 }
 
 /**
- * First "Insight Category" name of a post ('' if none).
+ * All "Insight Category" names of a post, joined with ", " ('' if none).
+ * A post can have several categories.
  *
  * @param int|WP_Post $post Post.
  * @return string
@@ -220,7 +222,10 @@ function niyom_insight_meta($post_id, $key)
 function niyom_insight_category_name($post)
 {
     $terms = get_the_terms($post, 'insight_category');
-    return ($terms && !is_wp_error($terms)) ? $terms[0]->name : '';
+    if (!$terms || is_wp_error($terms)) {
+        return '';
+    }
+    return implode(', ', wp_list_pluck($terms, 'name'));
 }
 
 /**

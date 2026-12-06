@@ -4,7 +4,7 @@
  *
  * Intro (eyebrow, heading) and a table: Type / Title / Venue / year / Download.
  * Download shows when its label is set: a link when the row has a file,
- * otherwise plain text with the same look. On mobile each row stacks.
+ * otherwise a button that alerts \"no file\" (src/scripts/components/about-work.js). On mobile each row stacks.
  * Each part prints only when its field has content.
  *
  * @package niyom
@@ -19,6 +19,8 @@ $col_type  = trim($args['work_col_type'] ?? '');
 $col_title = trim($args['work_col_title'] ?? '');
 $col_venue = trim($args['work_col_venue'] ?? '');
 $icon      = $args['work_download_icon'] ?? '';
+// Blocks saved before this field existed fall back to the default text.
+$empty_msg = trim(array_key_exists('work_empty_message', $args) ? (string) $args['work_empty_message'] : 'The file is empty. It will be available soon.');
 
 // Clean row data; skip empty rows.
 $rows = [];
@@ -84,10 +86,14 @@ $uid = wp_unique_id('about-work-');
                         <span class="about-work-cell about-work-cell--venue<?php echo $row['venue'] === '' ? ' is-empty' : ''; ?>" role="cell"><?php echo esc_html($row['venue']); ?></span>
                         <span class="about-work-cell about-work-cell--action<?php echo $row['label'] === '' ? ' is-empty' : ''; ?>" role="cell">
                             <?php if ($row['label'] !== '') :
-                                // With a file: a download link. Without: same look, not clickable (as in Figma).
-                                $tag = $row['file'] !== '' ? 'a' : 'span';
+                                // With a file: a download link. Without: a button with the same look
+                                // that shows the "no file" alert (about-work.js).
+                                $tag = $row['file'] !== '' ? 'a' : 'button';
+                                $attrs = $tag === 'a'
+                                    ? ' href="' . esc_url($row['file']) . '" download'
+                                    : ' type="button" data-work-empty="' . esc_attr($empty_msg) . '"';
                                 ?>
-                                <<?php echo $tag; ?> class="about-work-download<?php echo $tag === 'span' ? ' is-disabled' : ''; ?>"<?php echo $tag === 'a' ? ' href="' . esc_url($row['file']) . '" download' : ''; ?>>
+                                <<?php echo $tag; ?> class="about-work-download<?php echo $tag === 'button' ? ' is-empty' : ''; ?>"<?php echo $attrs; ?>>
                                     <?php if ($icon) : ?>
                                         <span class="about-work-download-icon" aria-hidden="true"><?php echo niyom_media_icon($icon, 'about-work-download-svg'); ?></span>
                                     <?php endif; ?>

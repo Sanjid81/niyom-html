@@ -3,6 +3,7 @@ $breakpoints: (
     sm: 576px,
     md: 768px,
     lg: 992px,
+    tablet: 1024px, // From here down headings use their mobile size.
     xl: 1200px,
     xxl: 1400px,
 );

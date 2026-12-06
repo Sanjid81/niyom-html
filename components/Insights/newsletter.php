@@ -17,6 +17,8 @@ $eyebrow   = trim((string) ($args['newsletter_eyebrow'] ?? ''));
 $heading   = niyom_inline_text($args['newsletter_heading'] ?? '');
 $image     = trim((string) ($args['newsletter_image'] ?? ''));
 $note      = trim((string) ($args['newsletter_note'] ?? ''));
+// Network animation (src/scripts/components/home-expertise.js); on unless unticked.
+$network   = !array_key_exists('newsletter_network', $args) || !empty($args['newsletter_network']);
 $shortcode = trim((string) ($args['newsletter_form'] ?? ''));
 $form      = $shortcode !== '' ? trim(do_shortcode($shortcode)) : '';
 
@@ -30,6 +32,10 @@ $heading_id = wp_unique_id('in-newsletter-heading-');
 <section class="in-newsletter"<?php echo $heading ? ' aria-labelledby="' . esc_attr($heading_id) . '"' : ''; ?>>
     <?php if ($image !== '') : ?>
         <img class="in-newsletter-bg" src="<?php echo esc_url($image); ?>" alt="" loading="lazy" decoding="async">
+    <?php endif; ?>
+
+    <?php if ($network) : ?>
+        <canvas class="in-newsletter-network" aria-hidden="true" data-network-canvas data-dot-color="255, 255, 255"></canvas>
     <?php endif; ?>
 
     <div class="in-newsletter-inner">

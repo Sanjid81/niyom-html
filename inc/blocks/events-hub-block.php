@@ -95,7 +95,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'hero_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/events-hub/hero-lecture-hall.jpg')
-                ->set_help_text(__('Wide image under the text, shown 1680 × 620 on desktop (cropped to fit). Use at least 2000 px wide.', 'niyom')),
+                ->set_help_text(__('Size: 1665 × 614 px', 'niyom')),
 
             Field::make('text', 'hero_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('A speaker presenting to a full lecture hall with tall windows onto trees')
@@ -114,16 +114,16 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: Content (303:6773). Label + H2; Upcoming / Past / All tabs with
  * type pills on the right; event cards in two columns.
  *
- * Events are data: each has a date (and optional end date) and a filter
- * category. In the browser the tabs compare each event's (end) date with
- * today, and the pills filter by category. Pills are built from the
- * categories used by the events. Without JavaScript every event is shown.
- * Markup: components/EventsHub/events.php · Styles: src/styles/components/events-hub/events.scss
+ * Cards are the published "Events" posts (inc/events-meta.php); each one
+ * opens its event page (single-events.php). In the browser the tabs compare
+ * each event's (end) date with today, and the pills filter by category.
+ * Pills are built from the categories used by the events. Without
+ * JavaScript every event is shown.
+ * Markup: components/EventsHub/events.php + card.php
+ * Styles: src/styles/components/events-hub/events.scss + card.scss
  * JS: src/scripts/components/events-hub.js
  */
 add_action('carbon_fields_register_fields', function () {
-
-    $uri = NIYOM_URI . '/assets/images/home/';
 
     Block::make('niyom_eh_events', __('Events Hub Events', 'niyom'))
         ->set_description(__('Upcoming / past events with tabs and type filters, shown as cards in two columns.', 'niyom'))
@@ -173,112 +173,12 @@ add_action('carbon_fields_register_fields', function () {
                 ->set_width(34)
                 ->set_default_value('No events match this selection yet.'),
 
-            // ---------- Events ----------
-            Field::make('complex', 'events_items', __('Events', 'niyom'))
-                ->set_layout('tabbed-horizontal')
-                ->set_collapsed(false)
-                ->setup_labels(['plural_name' => __('Events', 'niyom'), 'singular_name' => __('Event', 'niyom')])
-                ->add_fields([
-                    Field::make('date', 'date', __('Date', 'niyom'))
-                        ->set_width(50)
-                        ->set_storage_format('Y-m-d')
-                        ->set_help_text(__('Shown in the date box. Decides Upcoming / Past.', 'niyom')),
-                    Field::make('date', 'end_date', __('End date (optional)', 'niyom'))
-                        ->set_width(50)
-                        ->set_storage_format('Y-m-d')
-                        ->set_help_text(__('For events over several days: stays "Upcoming" until this date.', 'niyom')),
-                    Field::make('text', 'type', __('Type label', 'niyom'))
-                        ->set_width(50)
-                        ->set_help_text(__('Small teal label, e.g. "University seminar".', 'niyom')),
-                    Field::make('text', 'category', __('Filter category', 'niyom'))
-                        ->set_width(50)
-                        ->set_help_text(__('Name of the filter pill, e.g. "Seminars". Events with the same name share a pill. Empty = the type label is used.', 'niyom')),
-                    Field::make('textarea', 'title', __('Title', 'niyom'))->set_rows(2),
-                    Field::make('text', 'meta', __('Venue · format', 'niyom'))
-                        ->set_help_text(__('E.g. "University of Dhaka · In person".', 'niyom')),
-                    Field::make('image', 'image', __('Image', 'niyom'))
-                        ->set_value_type('url')
-                        ->set_help_text(__('Shown 260 × 170 (cropped to fit).', 'niyom')),
-                    Field::make('text', 'link', __('Link', 'niyom'))->set_width(40),
-                    Field::make('text', 'link_text', __('Link Text', 'niyom'))->set_width(40),
-                    Field::make('checkbox', 'new_tab', __('Open in new tab', 'niyom'))->set_width(20),
-                ])
-                ->set_header_template('<%- $_index + 1 %>')
-                ->set_default_value([
-                    [
-                        '_id' => 'eh-event-1', '_type' => '_',
-                        'date' => '2027-01-14', 'end_date' => '',
-                        'type' => 'University seminar', 'category' => 'Seminars',
-                        'title' => 'Reproducible analysis in practice: from raw data to figure',
-                        'meta' => '[Host institution] · In person',
-                        'image' => $uri . 'events-university-seminar.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                    [
-                        '_id' => 'eh-event-2', '_type' => '_',
-                        'date' => '2027-01-14', 'end_date' => '',
-                        'type' => 'University seminar', 'category' => 'Seminars',
-                        'title' => 'Reproducible analysis in practice: from raw data to figure',
-                        'meta' => '[Host institution] · In person',
-                        'image' => $uri . 'events-university-seminar.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                    [
-                        '_id' => 'eh-event-3', '_type' => '_',
-                        'date' => '2027-01-22', 'end_date' => '',
-                        'type' => 'Research-club session', 'category' => 'Research clubs',
-                        'title' => 'Reading a genomics paper critically: methods first',
-                        'meta' => '[Student research society] · Online',
-                        'image' => $uri . 'events-research-club.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                    [
-                        '_id' => 'eh-event-4', '_type' => '_',
-                        'date' => '2027-01-22', 'end_date' => '',
-                        'type' => 'Research-club session', 'category' => 'Research clubs',
-                        'title' => 'Reading a genomics paper critically: methods first',
-                        'meta' => '[Student research society] · Online',
-                        'image' => $uri . 'events-research-club.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                    [
-                        '_id' => 'eh-event-5', '_type' => '_',
-                        'date' => '2027-02-13', 'end_date' => '',
-                        'type' => 'Community workshop', 'category' => 'Workshops',
-                        'title' => 'Asking answerable questions of biological data',
-                        'meta' => '[Partner organisation] · Hybrid',
-                        'image' => $uri . 'events-community-workshop.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                    [
-                        '_id' => 'eh-event-6', '_type' => '_',
-                        'date' => '2027-02-13', 'end_date' => '',
-                        'type' => 'Community workshop', 'category' => 'Workshops',
-                        'title' => 'Asking answerable questions of biological data',
-                        'meta' => '[Partner organisation] · Hybrid',
-                        'image' => $uri . 'events-community-workshop.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                    [
-                        '_id' => 'eh-event-7', '_type' => '_',
-                        'date' => '2026-10-08', 'end_date' => '',
-                        'type' => 'University seminar', 'category' => 'Seminars',
-                        'title' => 'Designing a study the analysis can support',
-                        'meta' => '[Host institution] · In person',
-                        'image' => $uri . 'events-university-seminar.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                    [
-                        '_id' => 'eh-event-8', '_type' => '_',
-                        'date' => '2026-09-17', 'end_date' => '',
-                        'type' => 'Research-club session', 'category' => 'Research clubs',
-                        'title' => 'Version control for analysis projects: a first session',
-                        'meta' => '[Student research society] · Online',
-                        'image' => $uri . 'events-research-club.jpg',
-                        'link' => '#', 'link_text' => 'View details',
-                    ],
-                ])
-                ->set_help_text(__('Each tab is one event card, shown in this order. Upcoming / Past is worked out from the date. A card with a link is clickable as a whole.', 'niyom')),
+            // ---------- Events (from Events posts) ----------
+            Field::make('html', 'events_source_note')
+                ->set_html('<p>' . esc_html__('The cards are the published Events (Events in the admin menu): upcoming first, then past ones. Each card opens its event page.', 'niyom') . '</p>'),
+            Field::make('text', 'events_link_text', __('Card link text', 'niyom'))
+                ->set_default_value('View details')
+                ->set_help_text(__('Leave empty to hide the link text (the card stays clickable).', 'niyom')),
         ])
         ->set_render_callback(function ($fields) {
             get_template_part('components/EventsHub/events', null, $fields);
@@ -328,7 +228,7 @@ add_action('carbon_fields_register_fields', function () {
                 ->add_fields([
                     Field::make('image', 'logo', __('Logo', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('SVG or PNG with a transparent background. Fits inside the tile.', 'niyom')),
+                        ->set_help_text(__('Size: max 220 × 96 px', 'niyom')),
                     Field::make('text', 'name', __('Name', 'niyom'))
                         ->set_help_text(__('Used as the logo alt text. Shown in the tile when there is no logo.', 'niyom')),
                     Field::make('text', 'link', __('Link (optional)', 'niyom'))->set_width(70),
@@ -382,7 +282,7 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('image', 'image', __('Image', 'niyom'))
                         ->set_value_type('url')
                         ->set_width(50)
-                        ->set_help_text(__('Shown 300 × 420 on desktop (cropped to fit).', 'niyom')),
+                        ->set_help_text(__('Size: 300 × 420 px', 'niyom')),
                     Field::make('text', 'image_alt', __('Image Alt Text', 'niyom'))
                         ->set_width(50)
                         ->set_help_text(__('Leave empty if the image is decorative.', 'niyom')),
@@ -469,7 +369,12 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'cta_band_image', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
-                ->set_help_text(__('Faint pattern under the teal colour. Use about 2000 px wide. Leave empty for plain teal.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 430 px', 'niyom')),
+
+            Field::make('checkbox', 'cta_band_network', __('Show network animation', 'niyom'))
+                ->set_option_value('yes')
+                ->set_default_value('yes')
+                ->set_help_text(__('Moving dots and lines in the background that react to the mouse (same as the Home Expertise section). Untick to hide.', 'niyom')),
 
             // ---------- Primary button (white) ----------
             Field::make('separator', 'cta_band_sep_primary', __('Primary Button (white)', 'niyom')),

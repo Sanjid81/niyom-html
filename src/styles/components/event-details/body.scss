@@ -1,0 +1,209 @@
+// =====================================================================
+// Event page › Body extras. The layout, "On this page", share, article
+// text, checklist, table and the Deep Ink box come from the Insight
+// article (insights/single-body.scss). Added here: speaker cards,
+// schedule table columns, recap photos and the box's details + button.
+// Markup: components/EventDetails/body.php
+// =====================================================================
+
+.event-body {
+
+    // ---------- Speakers: two bordered cards, round photo ----------
+
+    .article-content .event-speakers {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .article-content .event-speaker {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-width: 0;
+        margin: 0;
+        padding: 24px;
+        border: 1px solid rgba(11, 58, 83, 0.12);
+    }
+
+    .event-speaker-photo {
+        flex: 0 0 72px;
+        width: 72px;
+        height: 72px;
+        overflow: hidden;
+        border: 1px solid var(--color-border);
+        border-radius: 50%;
+        background: var(--color-mist);
+    }
+
+    .event-speaker-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .event-speaker-text {
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    // Lead Text — 24 / 120% / -2%.
+    .event-speaker-name {
+        font-size: 24px;
+        line-height: 1.2;
+        letter-spacing: -0.48px;
+        color: var(--color-heading);
+    }
+
+    .event-speaker-role {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--color-muted);
+    }
+
+    // ---------- Schedule table ----------
+
+    .event-schedule {
+        td {
+            vertical-align: middle;
+        }
+
+        .event-schedule-time {
+            width: 96px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.12px;
+            white-space: nowrap;
+            color: var(--color-primary);
+        }
+
+        .event-schedule-title {
+            color: var(--color-ink);
+        }
+
+        .event-schedule-note {
+            width: 30%;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--color-muted);
+        }
+    }
+
+    // ---------- Recap photos ----------
+
+    .article-content .event-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .article-content .event-gallery-item {
+        margin: 0;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+        background: var(--color-mist);
+    }
+
+    .event-gallery-image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    // ---------- Box: date & time, venue & format, button ----------
+
+    .event-box-facts {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0;
+    }
+
+    .event-box-fact {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .event-box-fact-label {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        line-height: 1.2;
+        letter-spacing: 0.12px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+    }
+
+    .event-box-fact-text {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--color-white);
+        overflow-wrap: break-word;
+    }
+
+    // White button, full box width: "CONTACT US ⟶".
+    .event-box-button {
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    // ---------- Responsive ----------
+
+    @include breakpoint-max(xl) {
+        .article-content .event-speakers {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @include breakpoint-max(lg) {
+        .article-content .event-speakers {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @include breakpoint-max(md) {
+        .article-content .event-speakers {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+        }
+
+        .article-content .event-speaker {
+            gap: 16px;
+            padding: 16px;
+        }
+
+        .event-speaker-photo {
+            flex-basis: 56px;
+            width: 56px;
+            height: 56px;
+        }
+
+        .event-speaker-name {
+            font-size: 20px;
+            letter-spacing: -0.2px;
+        }
+
+        .event-schedule .event-schedule-time {
+            width: 64px;
+        }
+
+        .article-content .event-gallery {
+            gap: 8px;
+        }
+    }
+}

@@ -3,6 +3,8 @@
  *
  * - Upload box: highlights while a file is dragged over it, accepts a
  *   dropped file and shows the chosen file name.
+ * - Choice chips: a second click on the selected radio clears it again
+ *   (checkboxes already work that way).
  * - After Contact Form 7 sends the enquiry (wpcf7mailsent), goes to the
  *   success page set in the block (data-success-url).
  *
@@ -14,6 +16,7 @@ export default function initWorkWithUs() {
 
   sections.forEach((section) => {
     section.querySelectorAll("[data-wwu-upload]").forEach(initUpload);
+    initRadioToggle(section);
 
     const successUrl = section.dataset.successUrl;
     if (successUrl) {
@@ -78,4 +81,32 @@ function initUpload(box) {
   if (form) {
     form.addEventListener("reset", () => window.setTimeout(showName, 0));
   }
+}
+
+// Radios normally cannot be unselected; here a click on the selected one
+// clears it. The state is read on pointerdown/keydown, before the browser
+// changes it on click.
+function initRadioToggle(section) {
+  let wasChecked = null;
+
+  const remember = (event) => {
+    const radio = event.target.closest('input[type="radio"]') ||
+      event.target.closest("label")?.querySelector('input[type="radio"]');
+    wasChecked = radio && radio.checked ? radio : null;
+  };
+
+  section.addEventListener("pointerdown", remember);
+  section.addEventListener("keydown", (event) => {
+    if (event.key === " ") remember(event);
+  });
+
+  section.addEventListener("click", (event) => {
+    const radio = event.target.closest('input[type="radio"]');
+    if (!radio) return;
+    if (wasChecked === radio) {
+      radio.checked = false;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    wasChecked = null;
+  });
 }

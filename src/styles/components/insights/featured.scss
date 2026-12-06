@@ -186,7 +186,7 @@
     @include breakpoint-max(sm) {
         .in-featured-button {
             justify-content: space-between;
-            width: 100%;
+            width: fit-content; // Button as wide as its text.
         }
     }
 

@@ -66,7 +66,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'hero_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/services/hero-research.jpg')
-                ->set_help_text(__('Wide image under the text, shown 1680 × 620 on desktop (cropped to fit). Use at least 2000 px wide.', 'niyom')),
+                ->set_help_text(__('Size: 1665 × 614 px', 'niyom')),
 
             Field::make('text', 'hero_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('Close-up of a frosted plant structure in blue light')
@@ -152,7 +152,7 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('image', 'image', __('Image', 'niyom'))
                         ->set_value_type('url')
                         ->set_width(50)
-                        ->set_help_text(__('Shown 640 × 560 on desktop (cropped to fit). Use about 1300 × 1140 px.', 'niyom')),
+                        ->set_help_text(__('Size: 634 × 555 px', 'niyom')),
                     Field::make('text', 'image_alt', __('Image Alt Text', 'niyom'))
                         ->set_width(50)
                         ->set_help_text(__('Describes the image for screen readers. Leave empty if the image is decorative.', 'niyom')),
@@ -267,7 +267,7 @@ add_action('carbon_fields_register_fields', function () {
 
                     Field::make('image', 'icon', __('Icon', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('Line icon, 80 × 80. SVG recommended: it is shown in Research Teal.', 'niyom')),
+                        ->set_help_text(__('Size: 80 × 80 px', 'niyom')),
 
                     Field::make('text', 'title', __('Title', 'niyom')),
 
@@ -494,12 +494,11 @@ add_action('carbon_fields_register_fields', function () {
             // ---------- Secondary button (outline) ----------
             Field::make('separator', 'cta_sep_secondary', __('Secondary Button', 'niyom')),
 
+            // Empty by default (removed from the design); fill both to show it.
             Field::make('text', 'cta_secondary_text', __('Button Text', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('Book a consultation'),
+                ->set_width(40),
             Field::make('text', 'cta_secondary_link', __('Button Link', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('/work-with-us/'),
+                ->set_width(40),
             Field::make('checkbox', 'cta_secondary_new_tab', __('Open in new tab', 'niyom'))
                 ->set_width(20),
         ])

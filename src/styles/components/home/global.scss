@@ -71,10 +71,12 @@
         object-fit: cover;
     }
 
-    // Video plays over the image (which stays as the fallback).
+    // Video plays over the image (which stays as the fallback). The whole
+    // frame is shown (no cropping); the white box fills any space around it.
     .home-global-video {
         position: absolute;
         inset: 0;
+        object-fit: contain;
     }
 
     // Text only: let the text use the full row.

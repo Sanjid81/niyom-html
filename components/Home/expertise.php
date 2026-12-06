@@ -2,8 +2,11 @@
 /**
  * Home Expertise section. Fields arrive in $args (see inc/blocks/home-block.php).
  *
- * Deep Ink section with a faint background image.
- * Left: eyebrow, heading, text, button. Right: one large image.
+ * Deep Ink section with a faint background image or a background video
+ * (muted loop, image as poster), plus an optional network animation
+ * (canvas, src/scripts/components/home-expertise.js).
+ * Desktop: one large image on the left; eyebrow, heading, text, button on
+ * the right. Tablet/mobile: copy on top, image below.
  * Each part prints only when it has content.
  *
  * @package niyom
@@ -12,6 +15,8 @@
 defined('ABSPATH') || exit;
 
 $bg          = $args['expertise_bg'] ?? '';
+$video       = trim((string) ($args['expertise_bg_video'] ?? ''));
+$network     = !empty($args['expertise_bg_network']);
 $eyebrow     = trim($args['expertise_eyebrow'] ?? '');
 $heading     = niyom_inline_text($args['expertise_heading'] ?? '');
 $text        = niyom_rich_text($args['expertise_text'] ?? '');
@@ -34,10 +39,20 @@ $uid = wp_unique_id('home-expertise-');
 <section class="home-expertise<?php echo $image ? '' : ' home-expertise--no-image'; ?>"
     <?php echo $heading ? 'aria-labelledby="' . esc_attr($uid . '-title') . '"' : ''; ?>>
 
-    <?php if ($bg) : ?>
+    <?php if ($video) : ?>
+        <div class="home-expertise-video" aria-hidden="true">
+            <video class="home-expertise-video-media" autoplay muted loop playsinline preload="metadata"<?php echo $bg ? ' poster="' . esc_url($bg) . '"' : ''; ?> data-home-expertise-video>
+                <source src="<?php echo esc_url($video); ?>">
+            </video>
+        </div>
+    <?php elseif ($bg) : ?>
         <div class="home-expertise-bg" aria-hidden="true">
             <img class="home-expertise-bg-image" src="<?php echo esc_url($bg); ?>" alt="" loading="lazy" decoding="async">
         </div>
+    <?php endif; ?>
+
+    <?php if ($network) : ?>
+        <canvas class="home-expertise-network" aria-hidden="true" data-home-expertise-network></canvas>
     <?php endif; ?>
 
     <div class="home-expertise-inner">

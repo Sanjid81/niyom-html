@@ -1,7 +1,7 @@
 <?php
 /**
  * Home › Events & Partnerships markup. Fields arrive in $args
- * (see inc/blocks/home-events.php). Styles: src/styles/components/home/events.scss
+ * (see inc/blocks/home-block.php). Events come from the Events post type. Styles: src/styles/components/home/events.scss
  *
  * Each part prints only when its field has content. When an event has a
  * link, the title link stretches over the whole row, so the row is one
@@ -21,26 +21,40 @@ $button_link = trim($args['events_button_link'] ?? '');
 $button_tab  = !empty($args['events_button_new_tab']);
 $has_button  = $button_text !== '' && $button_link !== '';
 
-// ---------- Events: clean data, skip empty rows ----------
-$events = [];
-foreach ((array) ($args['events_items'] ?? []) as $row) {
-    $event = [
-        'day'       => trim($row['day'] ?? ''),
-        'month'     => trim($row['month'] ?? ''),
-        'type'      => trim($row['type'] ?? ''),
-        'title'     => niyom_inline_text($row['title'] ?? ''),
-        'meta'      => trim($row['meta'] ?? ''),
-        'link'      => trim($row['link'] ?? ''),
-        'link_text' => trim($row['link_text'] ?? ''),
-        'new_tab'   => !empty($row['new_tab']),
-        'image'     => trim($row['image'] ?? ''),
-    ];
+// ---------- Events: picked Events posts, or the next upcoming ones ----------
+// Blocks saved before this field existed fall back to the default text.
+$link_text = trim(array_key_exists('events_link_text', $args) ? (string) $args['events_link_text'] : 'View details');
+$picked    = array_filter(array_map(static function ($item) {
+    return is_array($item) ? absint($item['id'] ?? 0) : absint($item);
+}, (array) ($args['events_posts'] ?? [])));
 
-    if ($event['day'] || $event['month'] || $event['type'] || $event['title'] || $event['meta'] || $event['image']) {
-        $events[] = $event;
+if ($picked) {
+    $posts = array_filter(array_map('get_post', $picked), static function ($post) {
+        return $post && $post->post_type === 'events' && $post->post_status === 'publish';
+    });
+} else {
+    $count = max(1, min(6, (int) ($args['events_count'] ?? 3) ?: 3));
+    // Next upcoming events, one per title (skips duplicated posts).
+    $posts = [];
+    $seen  = [];
+    foreach (function_exists('niyom_events_sorted') ? niyom_events_sorted() : [] as $post) {
+        $key = strtolower(trim(get_the_title($post)));
+        if (isset($seen[$key])) {
+            continue;
+        }
+        $seen[$key] = true;
+        $posts[]    = $post;
+        if (count($posts) >= $count) {
+            break;
+        }
     }
 }
 
+$events = function_exists('niyom_event_card_data')
+    ? array_map(static function ($post) use ($link_text) {
+        return niyom_event_card_data($post, $link_text);
+    }, array_values($posts))
+    : [];
 $has_intro = $eyebrow || $heading || $text || $has_button;
 
 if (!$has_intro && !$events) {

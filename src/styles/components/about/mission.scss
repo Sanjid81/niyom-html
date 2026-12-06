@@ -158,7 +158,7 @@
         }
 
         .about-mission-title {
-            font-size: 42px;
+            font-size: 36px;
             line-height: 1.1;
             letter-spacing: -0.6px;
         }
@@ -232,6 +232,15 @@
 
         .about-mission-item-text {
             font-size: 14px;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .about-mission-title {
+            font-size: 34px;
+            line-height: 1.15;
+            letter-spacing: -0.34px;
         }
     }
 }

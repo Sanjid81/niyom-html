@@ -5,7 +5,8 @@
 // (always uppercase). Headings are Regular (400), never bold.
 //
 // Desktop values come from the Figma desktop frame (1920px), the sm values
-// from the mobile frame (360px). The lg values sit between the two.
+// from the mobile frame (360px). Headings use the mobile size from 1024px
+// down (tablet + mobile); the xl values (1025–1200px) sit between.
 // Figma percentages are converted to px (e.g. -4% of 90px = -3.6px).
 //
 // Use in HTML:   <h2 class="heading-two">…</h2>
@@ -24,13 +25,13 @@
     line-height: 90px;
     letter-spacing: -3.6px;
 
-    @include breakpoint-max(lg) {
-        font-size: 64px;
-        line-height: 66px;
-        letter-spacing: -1.5px;
+    @include breakpoint-max(xl) {
+        font-size: 72px;
+        line-height: 74px;
+        letter-spacing: -2px;
     }
 
-    @include breakpoint-max(sm) {
+    @include breakpoint-max(tablet) {
         font-size: 48px;
         line-height: 49px;
         letter-spacing: -0.48px;
@@ -45,13 +46,13 @@
     line-height: 64px;
     letter-spacing: -2.56px;
 
-    @include breakpoint-max(lg) {
-        font-size: 48px;
-        line-height: 50px;
-        letter-spacing: -1px;
+    @include breakpoint-max(xl) {
+        font-size: 52px;
+        line-height: 54px;
+        letter-spacing: -1.5px;
     }
 
-    @include breakpoint-max(sm) {
+    @include breakpoint-max(tablet) {
         font-size: 40px;
         line-height: 42px;
         letter-spacing: -0.4px;
@@ -66,13 +67,13 @@
     line-height: 56px;
     letter-spacing: -1.12px;
 
-    @include breakpoint-max(lg) {
-        font-size: 42px;
-        line-height: 46px;
-        letter-spacing: -0.6px;
+    @include breakpoint-max(xl) {
+        font-size: 46px;
+        line-height: 50px;
+        letter-spacing: -0.9px;
     }
 
-    @include breakpoint-max(sm) {
+    @include breakpoint-max(tablet) {
         font-size: 34px;
         line-height: 39px;
         letter-spacing: -0.34px;
@@ -87,13 +88,13 @@
     line-height: 50px;
     letter-spacing: -0.84px;
 
-    @include breakpoint-max(lg) {
-        font-size: 34px;
-        line-height: 41px;
-        letter-spacing: -0.5px;
+    @include breakpoint-max(xl) {
+        font-size: 36px;
+        line-height: 43px;
+        letter-spacing: -0.7px;
     }
 
-    @include breakpoint-max(sm) {
+    @include breakpoint-max(tablet) {
         font-size: 28px;
         line-height: 34px;
         letter-spacing: -0.14px;
@@ -108,13 +109,13 @@
     line-height: 38px;
     letter-spacing: -0.64px;
 
-    @include breakpoint-max(lg) {
+    @include breakpoint-max(xl) {
         font-size: 28px;
         line-height: 34px;
-        letter-spacing: -0.3px;
+        letter-spacing: -0.5px;
     }
 
-    @include breakpoint-max(sm) {
+    @include breakpoint-max(tablet) {
         font-size: 24px;
         line-height: 30px;
         letter-spacing: -0.12px;
@@ -129,13 +130,13 @@
     line-height: 34px;
     letter-spacing: -0.56px;
 
-    @include breakpoint-max(lg) {
-        font-size: 24px;
-        line-height: 30px;
-        letter-spacing: -0.24px;
+    @include breakpoint-max(xl) {
+        font-size: 25px;
+        line-height: 31px;
+        letter-spacing: -0.4px;
     }
 
-    @include breakpoint-max(sm) {
+    @include breakpoint-max(tablet) {
         font-size: 22px;
         line-height: 28px;
         letter-spacing: -0.11px;
@@ -150,13 +151,13 @@
     line-height: 29px;
     letter-spacing: -0.48px;
 
-    @include breakpoint-max(lg) {
+    @include breakpoint-max(xl) {
         font-size: 22px;
         line-height: 27px;
-        letter-spacing: -0.2px;
+        letter-spacing: -0.3px;
     }
 
-    @include breakpoint-max(sm) {
+    @include breakpoint-max(tablet) {
         font-size: 20px;
         font-weight: 500;
         line-height: 24px;
@@ -288,6 +289,15 @@ h3 { @extend .heading-three; }
 h4 { @extend .heading-four; }
 h5 { @extend .heading-five; }
 h6 { @extend .lead-text; }
+
+// Every H2 on desktop (above 1024px): letter-spacing -1.72px. !important so
+// it also wins over section styles that set their own heading spacing.
+@media (min-width: 1025px) {
+    h2,
+    .heading-two {
+        letter-spacing: -1.72px !important;
+    }
+}
 
 p + p {
     margin-top: 1em;

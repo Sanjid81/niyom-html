@@ -119,6 +119,46 @@
         }
     }
 
+    // With JS (insights.js): one sliding line instead of per-link borders.
+    // The grey line sits on the list, so the text can move without it.
+    .article-toc.has-indicator {
+        .article-toc-list {
+            border-left: 1px solid var(--color-border);
+        }
+
+        .article-toc-link,
+        .article-toc-link.is-active,
+        .article-toc-link[aria-current="true"] {
+            padding-left: 16px;
+            border-left: 0;
+            transition: color 0.3s ease; // Hover: colour only, the text does not move.
+        }
+    }
+
+    .article-toc-indicator {
+        position: absolute;
+        top: 0;
+        left: -1px; // Over the list's grey line.
+        width: 2px;
+        height: 0;
+        background: var(--color-primary);
+        pointer-events: none;
+    }
+
+    .article-toc.is-indicator-ready .article-toc-indicator {
+        transition:
+            transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.2s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .article-toc.has-indicator .article-toc-link,
+        .article-toc.is-indicator-ready .article-toc-indicator {
+            transition: none;
+        }
+    }
+
     .article-share {
         display: flex;
         flex-direction: column;

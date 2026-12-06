@@ -5,12 +5,13 @@
  * Styles: src/styles/components/events-hub/events.scss
  * JS: src/scripts/components/events-hub.js
  *
- * Every event is printed. Each card carries its date (data-start / data-end)
- * and filter category (data-category); the script compares the date with
- * the visitor's today for the Upcoming / Past / All tabs and filters by the
- * type pills. Without JavaScript the tabs and pills stay hidden and all
- * events show. When an event has a link, the title link stretches over the
- * whole card; "View details" is then a visual cue only.
+ * Events come from the "Events" posts (inc/events-meta.php): upcoming first,
+ * then past ones. Every card links to its event page
+ * (components/EventsHub/card.php). Each card carries its date (data-start /
+ * data-end) and filter category (data-category); the script compares the
+ * date with the visitor's today for the Upcoming / Past / All tabs and
+ * filters by the type pills. Without JavaScript the tabs and pills stay
+ * hidden and all events show.
  *
  * @package niyom
  */
@@ -27,56 +28,16 @@ $tab_labels  = [
 $default_tab = (string) ($args['events_default_tab'] ?? 'upcoming');
 $all_types   = trim((string) ($args['events_all_types'] ?? ''));
 $empty_text  = trim((string) ($args['events_empty'] ?? ''));
-$today       = current_time('Y-m-d');
+$link_text   = trim((string) ($args['events_link_text'] ?? ''));
 
-// Valid Y-m-d date or ''.
-$clean_date = static function ($value) {
-    $value = trim((string) $value);
-    return preg_match('/^\d{4}-\d{2}-\d{2}$/', $value) ? $value : '';
-};
-
-// ---------- Events: clean data, skip empty rows ----------
+// ---------- Events: published Event posts (upcoming first, then past) ----------
 $events     = [];
 $categories = []; // slug => label, in first-use order.
-foreach ((array) ($args['events_items'] ?? []) as $row) {
-    $start = $clean_date($row['date'] ?? '');
-    $end   = $clean_date($row['end_date'] ?? '');
-    if ($end !== '' && $start !== '' && $end < $start) {
-        $end = '';
-    }
+foreach (niyom_events_sorted() as $post) {
+    $event = niyom_event_card_data($post, $link_text);
 
-    $type     = trim((string) ($row['type'] ?? ''));
-    $category = trim((string) ($row['category'] ?? ''));
-    if ($category === '') {
-        $category = $type;
-    }
-    $category_slug = $category !== '' ? sanitize_title($category) : '';
-
-    $event = [
-        'start'     => $start,
-        'end'       => $end,
-        'day'       => $start ? date_i18n('j', strtotime($start)) : '',
-        'month'     => $start ? date_i18n('M Y', strtotime($start)) : '',
-        'type'      => $type,
-        'category'  => $category_slug,
-        'title'     => niyom_inline_text($row['title'] ?? ''),
-        'meta'      => trim((string) ($row['meta'] ?? '')),
-        'image'     => trim((string) ($row['image'] ?? '')),
-        'link'      => trim((string) ($row['link'] ?? '')),
-        'link_text' => trim((string) ($row['link_text'] ?? '')),
-        'new_tab'   => !empty($row['new_tab']),
-    ];
-
-    if (!$event['start'] && !$event['type'] && !$event['title'] && !$event['meta'] && !$event['image']) {
-        continue;
-    }
-
-    // Server-side status (the script recalculates it with the visitor's date).
-    $last            = $end ?: $start;
-    $event['status'] = $last === '' ? '' : ($last >= $today ? 'upcoming' : 'past');
-
-    if ($category_slug !== '' && !isset($categories[$category_slug])) {
-        $categories[$category_slug] = $category;
+    if ($event['category'] !== '' && !isset($categories[$event['category']])) {
+        $categories[$event['category']] = $event['category_label'];
     }
 
     $events[] = $event;
@@ -155,72 +116,9 @@ if (!isset($tab_labels[$default_tab])) {
                 <?php endif; ?>
 
                 <ul class="eh-events-list" id="<?php echo esc_attr($uid . '-list'); ?>"<?php if ($has_tabs) : ?> role="tabpanel" aria-labelledby="<?php echo esc_attr($uid . '-tab-' . $default_tab); ?>"<?php endif; ?>>
-                    <?php foreach ($events as $event) :
-                        $has_link     = $event['link'] !== '';
-                        // The title carries the card link; without a title, "View details" does.
-                        $more_is_link = $has_link && !$event['title'];
-                        $classes      = ['eh-events-card'];
-                        if ($has_link) {
-                            $classes[] = 'is-linked';
-                        }
-                        if ($event['image']) {
-                            $classes[] = 'has-image';
-                        }
-                        ?>
-                        <li class="<?php echo esc_attr(implode(' ', $classes)); ?>"
-                            data-start="<?php echo esc_attr($event['start']); ?>"
-                            data-end="<?php echo esc_attr($event['end']); ?>"
-                            data-status="<?php echo esc_attr($event['status']); ?>"
-                            data-category="<?php echo esc_attr($event['category']); ?>">
-
-                            <?php if ($event['image']) : ?>
-                                <div class="eh-events-media">
-                                    <img class="eh-events-image" src="<?php echo esc_url($event['image']); ?>" alt="" loading="lazy" decoding="async">
-                                </div>
-                            <?php endif; ?>
-
-                            <div class="eh-events-details">
-                                <?php if ($event['start']) : ?>
-                                    <time class="eh-events-date" datetime="<?php echo esc_attr($event['start']); ?>">
-                                        <span class="eh-events-day"><?php echo esc_html($event['day']); ?></span>
-                                        <span class="eh-events-month"><?php echo esc_html($event['month']); ?></span>
-                                    </time>
-                                <?php endif; ?>
-
-                                <div class="eh-events-content">
-                                    <?php if ($event['type']) : ?>
-                                        <p class="eh-events-type"><?php echo esc_html($event['type']); ?></p>
-                                    <?php endif; ?>
-
-                                    <?php if ($event['title']) : ?>
-                                        <h3 class="eh-events-title">
-                                            <?php if ($has_link) : ?>
-                                                <a class="eh-events-link" <?php echo niyom_link_attrs($event['link'], $event['new_tab']); ?>><?php echo $event['title']; // Escaped in niyom_inline_text(). ?></a>
-                                            <?php else : ?>
-                                                <?php echo $event['title']; // Escaped in niyom_inline_text(). ?>
-                                            <?php endif; ?>
-                                        </h3>
-                                    <?php endif; ?>
-
-                                    <?php if ($event['meta']) : ?>
-                                        <p class="eh-events-meta"><?php echo esc_html($event['meta']); ?></p>
-                                    <?php endif; ?>
-
-                                    <?php if ($has_link && $event['link_text']) : ?>
-                                        <?php if ($more_is_link) : ?>
-                                            <a class="link-arrow eh-events-more eh-events-link" <?php echo niyom_link_attrs($event['link'], $event['new_tab']); ?>>
-                                        <?php else : ?>
-                                            <span class="link-arrow eh-events-more" aria-hidden="true">
-                                        <?php endif; ?>
-                                            <span><?php echo esc_html($event['link_text']); ?></span>
-                                            <?php echo niyom_icon('arrow-right', 'link-arrow-icon link-arrow-icon--lg'); ?>
-                                            <?php echo niyom_icon('arrow-right-sm', 'link-arrow-icon link-arrow-icon--sm'); ?>
-                                        <?php echo $more_is_link ? '</a>' : '</span>'; ?>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
-                        </li>
-                    <?php endforeach; ?>
+                    <?php foreach ($events as $event) {
+                        get_template_part('components/EventsHub/card', null, ['event' => $event]);
+                    } ?>
                 </ul>
 
                 <?php if ($empty_text !== '') : ?>

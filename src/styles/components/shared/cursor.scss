@@ -1,0 +1,30 @@
+// =====================================================================
+// Follow-cursor dot (whole site). Script: src/scripts/components/cursor-follow.js
+// Soft grey dot that trails the mouse. Always the same size.
+// =====================================================================
+
+.cursor-follow {
+    --cursor-size: 20px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: var(--cursor-size);
+    height: var(--cursor-size);
+    margin: calc(var(--cursor-size) / -2) 0 0 calc(var(--cursor-size) / -2); // Centre on the mouse.
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.35);
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+    transition: opacity 0.3s ease;
+
+    &.is-visible {
+        opacity: 1;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+        display: none;
+    }
+}

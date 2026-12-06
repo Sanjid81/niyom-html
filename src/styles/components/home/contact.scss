@@ -115,6 +115,7 @@ $contact-arrow-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
         a {
             text-decoration: none;
             transition: color var(--transition);
+            margin-bottom: 2px;
 
             &:hover {
                 opacity: 1;
@@ -458,7 +459,7 @@ $contact-arrow-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/
         }
 
         .niyom-form-submit {
-            width: 100%;
+            width: 100%; // Full width under the fields.
             min-height: 40px;
             padding: 8px 22px;
             font-size: 14px;

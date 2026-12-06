@@ -217,7 +217,7 @@ $guidance-head: rgba(11, 58, 83, 0.5);  // Figma column headings (#0B3A53 at 50%
         }
 
         .services-guidance-heading {
-            font-size: 42px;
+            font-size: 36px;
             line-height: 1.1;
             letter-spacing: -0.6px;
         }
@@ -304,6 +304,15 @@ $guidance-head: rgba(11, 58, 83, 0.5);  // Figma column headings (#0B3A53 at 50%
 
         .services-guidance-item .services-guidance-cell--service {
             font-size: 14px;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .services-guidance-heading {
+            font-size: 34px;
+            line-height: 1.15;
+            letter-spacing: -0.34px;
         }
     }
 }

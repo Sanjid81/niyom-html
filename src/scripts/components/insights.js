@@ -203,6 +203,40 @@ function setupToc(nav) {
 
   nav.classList.add("is-ready");
 
+  // One teal line slides (and resizes) to the active link.
+  const indicator = document.createElement("span");
+  indicator.className = "article-toc-indicator";
+  indicator.setAttribute("aria-hidden", "true");
+  list.style.position = "relative";
+  list.appendChild(indicator);
+  nav.classList.add("has-indicator");
+
+  const moveIndicator = (link) => {
+    if (!link || !link.offsetHeight) {
+      indicator.style.opacity = "0";
+      return;
+    }
+    indicator.style.opacity = "1";
+    indicator.style.height = `${link.offsetHeight}px`;
+    indicator.style.transform = `translateY(${link.offsetTop}px)`;
+  };
+  requestAnimationFrame(() => nav.classList.add("is-indicator-ready"));
+
+  // Smooth scroll to the section, below the sticky header.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  links.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = decodeURIComponent(link.hash.slice(1));
+      const target = id ? document.getElementById(id) : null;
+      if (!target) return;
+      event.preventDefault();
+      const header = document.querySelector("[data-site-header]");
+      const offset = (header ? header.getBoundingClientRect().bottom : 0) + 24;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      history.replaceState(null, "", `#${id}`);
+    });
+  });
   // Close the list after choosing a section on small screens.
   links.forEach((link) => {
     link.addEventListener("click", () => {
@@ -231,16 +265,22 @@ function setupToc(nav) {
       if (active) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
+    moveIndicator(item ? item.link : null);
   };
 
-  // Active = the last heading above 40% of the viewport (the first one
-  // until the reader reaches it).
+  // Active = the last heading that reached a line just under the sticky
+  // header (the first one until the reader gets there; the last one at the
+  // bottom of the page).
   const refresh = () => {
-    const line = window.innerHeight * 0.4;
+    const header = document.querySelector("[data-site-header]");
+    const line = (header ? header.getBoundingClientRect().bottom : 0) + 120;
     let active = sections[0];
     sections.forEach((item) => {
       if (item.target.getBoundingClientRect().top <= line) active = item;
     });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      active = sections[sections.length - 1];
+    }
     setActive(active);
   };
 
@@ -249,6 +289,22 @@ function setupToc(nav) {
     threshold: [0, 1],
   });
   sections.forEach(({ target }) => observer.observe(target));
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        refresh();
+      });
+    },
+    { passive: true },
+  );
+  new ResizeObserver(() => moveIndicator(current ? current.link : null)).observe(list);
+
   refresh();
 }
 

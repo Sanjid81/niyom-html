@@ -46,10 +46,10 @@ add_action('carbon_fields_register_fields', function () {
 
                     Field::make('image', 'image', __('Background Image', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('Wide image, about 2000 × 800 px.', 'niyom')),
+                        ->set_help_text(__('Size: 1920 × 922 px', 'niyom')),
                     Field::make('image', 'image_mobile', __('Mobile Image (optional)', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('Used up to 768px wide. If empty, the background image is used.', 'niyom')),
+                        ->set_help_text(__('Size: 390 × 640 (mobile) px', 'niyom')),
 
                     Field::make('textarea', 'title', __('Title', 'niyom'))
                         ->set_rows(3)
@@ -143,7 +143,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'about_bg_image', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/about-bg.jpg')
-                ->set_help_text(__('Shown very faintly (6%) behind the text and faded to white at the bottom. About 2000 × 1333 px. Hidden on mobile (Figma).', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 621 px', 'niyom')),
 
             Field::make('text', 'about_eyebrow', __('Label', 'niyom'))
                 ->set_default_value('About NIYOM')
@@ -233,7 +233,7 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('checkbox', 'link_new_tab', __('Open in new tab', 'niyom')),
                     Field::make('image', 'image', __('Image', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('About 1800 × 1056 px (shown 893 × 524 on desktop).', 'niyom')),
+                        ->set_help_text(__('Size: 885 × 519 px', 'niyom')),
                 ])
                 ->set_header_template('<%- $_index + 1 %>')
                 ->set_default_value([
@@ -288,11 +288,13 @@ add_action('carbon_fields_register_fields', function () {
 /**
  * Home Expertise block (Carbon Fields).
  *
- * Deep Ink section with a faint background image: intro (eyebrow, heading,
- * text, button) on the left, one large image on the right.
+ * Deep Ink section with a faint background image or a background video, and
+ * an optional network animation (dots + lines that react to the mouse):
+ * intro (eyebrow, heading, text, button) on the left, one large image on the right.
  *
  * Markup: components/Home/expertise.php
  * Styles: src/styles/components/home/expertise.scss
+ * JS: src/scripts/components/home-expertise.js
  *
  */
 add_action('carbon_fields_register_fields', function () {
@@ -308,7 +310,15 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'expertise_bg', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
-                ->set_help_text(__('Shown very faintly (7%) over the Deep Ink colour. Wide image, about 2000 × 1150 px.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 835 px', 'niyom')),
+            Field::make('file', 'expertise_bg_video', __('Background Video', 'niyom'))
+                ->set_type(['video'])
+                ->set_value_type('url')
+                ->set_help_text(__('Optional. MP4 (H.264), muted, about 10–20 s, under 10 MB. Plays on a loop behind the text, dimmed with Deep Ink. Empty = the background image.', 'niyom')),
+            Field::make('checkbox', 'expertise_bg_network', __('Show network animation', 'niyom'))
+                ->set_option_value('yes')
+                ->set_default_value('yes')
+                ->set_help_text(__('Tick to show the moving dots and lines in the background (they react to the mouse). Untick to hide them. Shown still for visitors who turn off motion.', 'niyom')),
 
             // ---------- Intro ----------
             Field::make('separator', 'expertise_sep_intro', __('Intro', 'niyom')),
@@ -341,7 +351,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'expertise_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-computational-biosciences.jpg')
-                ->set_help_text(__('Shown on the right (880 × 560 on desktop). Leave empty to hide it.', 'niyom')),
+                ->set_help_text(__('Size: 872 × 555 px', 'niyom')),
 
             Field::make('text', 'expertise_image_alt', __('Image description (alt text)', 'niyom'))
                 ->set_default_value('Microscope beside a tablet showing plant cell imagery'),
@@ -413,7 +423,7 @@ add_action('carbon_fields_register_fields', function () {
 
                     Field::make('image', 'icon', __('Icon', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('Line icon, 80 × 80. SVG recommended: it is shown in Research Teal.', 'niyom')),
+                        ->set_help_text(__('Size: 80 × 80 px', 'niyom')),
 
                     Field::make('text', 'title', __('Title', 'niyom')),
 
@@ -472,8 +482,8 @@ add_action('carbon_fields_register_fields', function () {
  * Figma: Home — Desktop › Events (294:6685), Home — Mobile › Events (439:2100).
  * Markup: components/Home/events.php · Styles: src/styles/components/home/events.scss
  *
- * Left: eyebrow, heading, text, button. Right: a list of event rows, each
- * entered here (there is no Events post type). Empty fields are not shown.
+ * Left: eyebrow, heading, text, button. Right: a list of Events posts
+ * (picked here, or the next upcoming ones). Empty fields are not shown.
  *
  */
 add_action('carbon_fields_register_fields', function () {
@@ -509,87 +519,31 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('checkbox', 'events_button_new_tab', __('Open in new tab', 'niyom'))
                 ->set_width(20),
 
-            // ---------- Event rows (right column) ----------
+            // ---------- Event rows (right column): chosen from Events posts ----------
             Field::make('separator', 'events_sep_items', __('Events', 'niyom')),
 
-            Field::make('complex', 'events_items', __('Events', 'niyom'))
-                ->set_layout('tabbed-horizontal')
-                ->set_collapsed(false)
-                ->setup_labels([
-                    'plural_name'   => __('Events', 'niyom'),
-                    'singular_name' => __('Event', 'niyom'),
-                ])
-                ->add_fields([
-                    Field::make('text', 'day', __('Day', 'niyom'))
-                        ->set_width(30)
-                        ->set_help_text(__('Big number in the date badge, e.g. "14".', 'niyom')),
-                    Field::make('text', 'month', __('Month & Year', 'niyom'))
-                        ->set_width(70)
-                        ->set_help_text(__('Under the number, e.g. "Jan 2027".', 'niyom')),
-
-                    Field::make('text', 'type', __('Type Label', 'niyom'))
-                        ->set_help_text(__('e.g. "University seminar". Shown in capitals.', 'niyom')),
-                    Field::make('textarea', 'title', __('Title', 'niyom'))
-                        ->set_rows(2),
-                    Field::make('text', 'meta', __('Venue · Format', 'niyom'))
-                        ->set_help_text(__('e.g. "[Host institution] · In person".', 'niyom')),
-
-                    Field::make('text', 'link', __('Link', 'niyom'))
-                        ->set_width(40)
-                        ->set_help_text(__('The whole row links here. If empty, the row is not a link.', 'niyom')),
-                    Field::make('text', 'link_text', __('Link Text', 'niyom'))
-                        ->set_width(40)
-                        ->set_help_text(__('Desktop only (hidden on mobile, as in the design).', 'niyom')),
-                    Field::make('checkbox', 'new_tab', __('Open in new tab', 'niyom'))
-                        ->set_width(20),
-
-                    Field::make('image', 'image', __('Image', 'niyom'))
-                        ->set_value_type('url')
-                        ->set_help_text(__('Landscape, about 800 × 520 px.', 'niyom')),
-                ])
-                ->set_header_template('<%- $_index + 1 %>')
-                ->set_default_value([
+            Field::make('association', 'events_posts', __('Events to show', 'niyom'))
+                ->set_types([
                     [
-                        '_id'       => 'home-events-item-1',
-                        '_type'     => '_',
-                        'day'       => '14',
-                        'month'     => 'Jan 2027',
-                        'type'      => 'University seminar',
-                        'title'     => 'Reproducible analysis in practice: from raw data to figure',
-                        'meta'      => '[Host institution] · In person',
-                        'link'      => '/events-and-partnershiphubs/',
-                        'link_text' => 'View details',
-                        'new_tab'   => false,
-                        'image'     => NIYOM_URI . '/assets/images/home/events-university-seminar.jpg',
-                    ],
-                    [
-                        '_id'       => 'home-events-item-2',
-                        '_type'     => '_',
-                        'day'       => '22',
-                        'month'     => 'Jan 2027',
-                        'type'      => 'Research-club session',
-                        'title'     => 'Reading a genomics paper critically: methods first',
-                        'meta'      => '[Student research society] · Online',
-                        'link'      => '/events-and-partnershiphubs/',
-                        'link_text' => 'View details',
-                        'new_tab'   => false,
-                        'image'     => NIYOM_URI . '/assets/images/home/events-research-club.jpg',
-                    ],
-                    [
-                        '_id'       => 'home-events-item-3',
-                        '_type'     => '_',
-                        'day'       => '13',
-                        'month'     => 'Feb 2027',
-                        'type'      => 'Community workshop',
-                        'title'     => 'Asking answerable questions of biological data',
-                        'meta'      => '[Partner organisation] · Hybrid',
-                        'link'      => '/events-and-partnershiphubs/',
-                        'link_text' => 'View details',
-                        'new_tab'   => false,
-                        'image'     => NIYOM_URI . '/assets/images/home/events-community-workshop.jpg',
+                        'type'      => 'post',
+                        'post_type' => 'events',
                     ],
                 ])
-                ->set_help_text(__('Each tab is one event. Drag tabs to reorder. Empty fields are hidden.', 'niyom')),
+                ->set_max(6)
+                ->set_help_text(__('Pick the events to show, in this order (drag to reorder). Leave empty to show the next upcoming events automatically.', 'niyom')),
+
+            Field::make('text', 'events_count', __('Number of events (automatic)', 'niyom'))
+                ->set_width(50)
+                ->set_attribute('type', 'number')
+                ->set_attribute('min', '1')
+                ->set_attribute('max', '6')
+                ->set_default_value('3')
+                ->set_help_text(__('Used only when no events are picked above.', 'niyom')),
+
+            Field::make('text', 'events_link_text', __('Link Text', 'niyom'))
+                ->set_width(50)
+                ->set_default_value('View details')
+                ->set_help_text(__('Shown on each row; the row opens the event page. Desktop only.', 'niyom')),
         ])
         ->set_render_callback(function ($fields) {
             get_template_part('components/Home/events', null, $fields);
@@ -650,7 +604,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'global_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/global-globe.jpg')
-                ->set_help_text(__('About 1244 × 738 px on a white background. Also the video poster.', 'niyom')),
+                ->set_help_text(__('Size: 866 × 514 px', 'niyom')),
 
             Field::make('file', 'global_video', __('Video (optional)', 'niyom'))
                 ->set_type(['video'])
@@ -789,7 +743,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'contact_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/contact-study-in-light.jpg')
-                ->set_help_text(__('Portrait image, about 560 × 620 px. Hidden on mobile (as in the design).', 'niyom')),
+                ->set_help_text(__('Size: 280 × 310 px', 'niyom')),
 
             // ---------- Contact blocks ----------
             Field::make('complex', 'contact_blocks', __('Contact Blocks', 'niyom'))

@@ -85,7 +85,7 @@
         }
 
         .article-header-title {
-            font-size: 44px;
+            font-size: 38px;
             line-height: 1.05;
             letter-spacing: -1.2px;
         }
@@ -160,6 +160,15 @@
         .article-image-caption {
             margin-top: 12px;
             font-weight: 400;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .article-header-title {
+            font-size: 36px;
+            line-height: 1.1;
+            letter-spacing: -0.36px;
         }
     }
 }

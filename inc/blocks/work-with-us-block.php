@@ -323,7 +323,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'success_icon', __('Icon', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/icons/success-check.svg')
-                ->set_help_text(__('72 × 72 line icon. SVG recommended: it is shown in Research Teal.', 'niyom')),
+                ->set_help_text(__('Size: 72 × 72 px', 'niyom')),
 
             Field::make('text', 'success_eyebrow', __('Label', 'niyom'))
                 ->set_default_value('Enquiry received')
@@ -368,7 +368,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'success_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/contact-study-in-light.jpg')
-                ->set_help_text(__('Shown 560 × 680 on desktop (cropped to fit). Use at least 1000 px tall.', 'niyom')),
+                ->set_help_text(__('Size: 560 × 680 px', 'niyom')),
 
             Field::make('text', 'success_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('A ginkgo leaf resting in a clear glass test tube against a soft green background')

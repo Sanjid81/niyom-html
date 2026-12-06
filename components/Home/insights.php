@@ -77,8 +77,7 @@ $heading_id = wp_unique_id('home-insights-heading-');
                 <?php foreach ($posts as $post_item) :
                     $permalink = get_permalink($post_item);
                     $title     = get_the_title($post_item);
-                    $terms     = get_the_terms($post_item, 'insight_category');
-                    $term_name = ($terms && !is_wp_error($terms)) ? $terms[0]->name : '';
+                    $term_name = niyom_insight_category_name($post_item); // All categories.
                     ?>
                     <li class="home-insights-card swiper-slide">
                         <?php if (has_post_thumbnail($post_item)) : ?>

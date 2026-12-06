@@ -33,6 +33,15 @@ $references  = [];
 foreach ((array) niyom_insight_meta($post_id, 'insight_references') as $row) {
     $text = niyom_inline_text($row['text'] ?? '');
     if ($text) {
+        // Any text works. Plain URLs (https://…, www.…) become links, and every
+        // link opens in a new tab.
+        $text = make_clickable($text);
+        $tags = new WP_HTML_Tag_Processor($text);
+        while ($tags->next_tag('a')) {
+            $tags->set_attribute('target', '_blank');
+            $tags->set_attribute('rel', 'noopener noreferrer');
+        }
+        $text = $tags->get_updated_html();
         $references[] = $text;
     }
 }

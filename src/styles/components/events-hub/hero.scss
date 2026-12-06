@@ -189,7 +189,7 @@
         }
 
         .eh-hero-title {
-            font-size: 48px;
+            font-size: 44px;
             line-height: 1.05;
             letter-spacing: -1.6px;
         }
@@ -224,7 +224,7 @@
         }
 
         .eh-hero-title {
-            font-size: 44px;
+            font-size: 38px;
             letter-spacing: -1.2px;
         }
 
@@ -267,7 +267,7 @@
 
         // Mobile H1 — 40 / 105% / -1%; one flowing text, no forced breaks.
         .eh-hero-title {
-            font-size: 40px;
+            font-size: 36px;
             line-height: 1.05;
             letter-spacing: -0.4px;
 
@@ -317,6 +317,15 @@
     @media (prefers-reduced-motion: reduce) {
         .eh-hero-link-arrow {
             transition: none;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .eh-hero-title {
+            font-size: 36px;
+            line-height: 1.05;
+            letter-spacing: -0.4px;
         }
     }
 }

@@ -26,7 +26,7 @@ add_action('carbon_fields_register_fields', function () {
                 ->set_value_type('url')
                 ->set_width(50)
                 ->set_default_value($logo_mark)
-                ->set_help_text(__('PNG, JPG or SVG. Shown beside the logo text. Leave empty to show only the text.', 'niyom')),
+                ->set_help_text(__('Size: height 48 (width auto, max 240) px', 'niyom')),
             Field::make('text', $prefix . '_logo_text', __('Logo Text', 'niyom'))
                 ->set_width(50)
                 ->set_default_value('NIYOM')
@@ -64,7 +64,20 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'niyom_footer_logo', __('Logo Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/brand/logo-footer.png')
-                ->set_help_text(__('Full logo (mark + name) as one image. PNG, JPG or SVG. Shown at 173 × 64.', 'niyom')),
+                ->set_help_text(__('Size: 173 × 64 px', 'niyom')),
+        ])
+        // Shown under the footer logo. Empty fields are hidden.
+        ->add_tab(__('Contact', 'niyom'), [
+            Field::make('textarea', 'niyom_footer_address', __('Address', 'niyom'))
+                ->set_rows(3)
+                ->set_default_value("270, Tejgaon Industrial\nArea, Dhaka")
+                ->set_help_text(__('Press Enter for a new line.', 'niyom')),
+            Field::make('text', 'niyom_footer_email', __('Email', 'niyom'))
+                ->set_width(50)
+                ->set_default_value('info@niyom11.com'),
+            Field::make('text', 'niyom_footer_phone', __('Phone', 'niyom'))
+                ->set_width(50)
+                ->set_default_value('+8801 93 010 73 68'),
         ])
         ->add_tab(__('Link Columns', 'niyom'), [
             Field::make('html', 'niyom_footer_menu_note')
@@ -98,7 +111,7 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('image', 'icon', __('Icon', 'niyom'))
                         ->set_value_type('url')
                         ->set_width(30)
-                        ->set_help_text(__('SVG (recommended, takes the footer colours) or PNG, about 18 × 18 px.', 'niyom')),
+                        ->set_help_text(__('Size: 18 × 18 px', 'niyom')),
                     Field::make('text', 'label', __('Name', 'niyom'))
                         ->set_width(30)
                         ->set_help_text(__('E.g. LinkedIn. Read by screen readers.', 'niyom')),

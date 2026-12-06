@@ -76,12 +76,11 @@ add_action('carbon_fields_register_fields', function () {
             // ---------- Secondary button (outline) ----------
             Field::make('separator', 'hero_sep_secondary', __('Secondary Button', 'niyom')),
 
+            // Empty by default (removed from the design); fill both to show it.
             Field::make('text', 'hero_secondary_text', __('Button Text', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('Book a consultation'),
+                ->set_width(40),
             Field::make('text', 'hero_secondary_link', __('Button Link', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('/work-with-us/'),
+                ->set_width(40),
             Field::make('checkbox', 'hero_secondary_new_tab', __('Open in new tab', 'niyom'))
                 ->set_width(20),
 
@@ -91,7 +90,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'hero_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/scientific-engagement/hero-dna-laboratory.jpg')
-                ->set_help_text(__('Wide image under the text, shown 1680 × 620 on desktop (cropped to fit). Use at least 2000 px wide.', 'niyom')),
+                ->set_help_text(__('Size: 1665 × 614 px', 'niyom')),
 
             Field::make('text', 'hero_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('DNA double helix beside a pipette and a monitor showing sequencing data')
@@ -189,7 +188,7 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('image', 'image', __('Image', 'niyom'))
                         ->set_value_type('url')
                         ->set_width(50)
-                        ->set_help_text(__('Shown 544 × 420 on desktop (cropped to fit). Use about 1200 × 900 px.', 'niyom')),
+                        ->set_help_text(__('Size: 539 × 420 px', 'niyom')),
                     Field::make('text', 'image_alt', __('Image Alt Text', 'niyom'))
                         ->set_width(50)
                         ->set_help_text(__('Describes the image for screen readers. Leave empty if the image is decorative.', 'niyom')),
@@ -304,7 +303,7 @@ add_action('carbon_fields_register_fields', function () {
 
                     Field::make('image', 'icon', __('Icon', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('Line icon, 80 × 80. SVG recommended: it is shown in Research Teal.', 'niyom')),
+                        ->set_help_text(__('Size: 80 × 80 px', 'niyom')),
 
                     Field::make('text', 'title', __('Title', 'niyom')),
 
@@ -434,7 +433,7 @@ add_action('carbon_fields_register_fields', function () {
 
                     Field::make('image', 'image', __('Image', 'niyom'))
                         ->set_value_type('url')
-                        ->set_help_text(__('Landscape, about 800 × 520 px.', 'niyom')),
+                        ->set_help_text(__('Size: 260 × 170 px', 'niyom')),
                 ])
                 ->set_header_template('<%- $_index + 1 %>')
                 ->set_default_value([
@@ -534,7 +533,7 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('image', 'image', __('Image', 'niyom'))
                         ->set_value_type('url')
                         ->set_width(50)
-                        ->set_help_text(__('Shown 544 × 340 on desktop (cropped to fit). Use about 1200 × 750 px.', 'niyom')),
+                        ->set_help_text(__('Size: 539 × 340 px', 'niyom')),
                     Field::make('text', 'image_alt', __('Image Alt Text', 'niyom'))
                         ->set_width(50)
                         ->set_help_text(__('Describes the image for screen readers. Leave empty if the image is decorative.', 'niyom')),
@@ -640,7 +639,12 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'cta_band_image', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
-                ->set_help_text(__('Faint pattern under the teal colour (shown at 10%). Use about 2000 px wide. Leave empty for plain teal.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 430 px', 'niyom')),
+
+            Field::make('checkbox', 'cta_band_network', __('Show network animation', 'niyom'))
+                ->set_option_value('yes')
+                ->set_default_value('yes')
+                ->set_help_text(__('Moving dots and lines in the background that react to the mouse (same as the Home Expertise section). Untick to hide.', 'niyom')),
 
             // ---------- Primary button (white) ----------
             Field::make('separator', 'cta_band_sep_primary', __('Primary Button (white)', 'niyom')),

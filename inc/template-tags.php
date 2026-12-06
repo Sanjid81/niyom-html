@@ -253,12 +253,13 @@ function niyom_menu_fallback($args)
             if ($has_children) {
                 $classes[] = 'menu-item-has-children';
             }
-            if ($path === $current) {
+            $is_current = $path === $current && strpos($item['url'], '#') === false;
+            if ($is_current) {
                 $classes[] = 'current-menu-item';
             }
 
             $html .= '<li class="' . esc_attr(implode(' ', $classes)) . '">';
-            $html .= '<a href="' . esc_url(home_url($item['url'])) . '"' . ($path === $current ? ' aria-current="page"' : '') . '>' . esc_html($item['title']) . '</a>';
+            $html .= '<a href="' . esc_url(home_url($item['url'])) . '"' . ($is_current ? ' aria-current="page"' : '') . '>' . esc_html($item['title']) . '</a>';
 
             if ($has_children) {
                 if ($depth === 0) {
@@ -282,3 +283,21 @@ function niyom_menu_fallback($args)
     }
     return $html;
 }
+
+/**
+ * Menu links to a section of a page (e.g. "/#contact") are never marked as
+ * the current page; otherwise "Contact Us" shows as active next to "Home".
+ */
+add_filter('nav_menu_css_class', function ($classes, $item) {
+    if (strpos((string) $item->url, '#') === false) {
+        return $classes;
+    }
+    return array_values(array_diff($classes, ['current-menu-item', 'current_page_item']));
+}, 10, 2);
+
+add_filter('nav_menu_link_attributes', function ($atts, $item) {
+    if (strpos((string) $item->url, '#') !== false) {
+        unset($atts['aria-current']);
+    }
+    return $atts;
+}, 10, 2);

@@ -144,7 +144,7 @@
         }
     }
 
-    // ---------- Cards: two columns ----------
+    // ---------- Cards: two columns (card styles: card.scss) ----------
 
     .eh-events-list {
         display: grid;
@@ -153,172 +153,6 @@
         margin: 0;
         padding: 0;
         list-style: none;
-    }
-
-    .eh-events-card {
-        position: relative;
-        display: flex;
-        align-items: flex-start;
-        gap: 32px;
-        padding: 24px;
-        border: 1px solid var(--color-border);
-        background: var(--color-white);
-        overflow: hidden;
-        transition: border-color var(--transition);
-
-        &[hidden] {
-            display: none;
-        }
-
-        &.is-linked:hover {
-            border-color: rgba(8, 122, 128, 0.35);
-        }
-    }
-
-    // Image right on desktop (first in the markup for mobile). 260 × 170 at 1920.
-    .eh-events-media {
-        order: 2;
-        flex: 0 0 clamp(160px, 34%, 260px);
-        aspect-ratio: 260 / 170;
-        overflow: hidden;
-        background: var(--color-mist);
-    }
-
-    .eh-events-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.6s ease;
-    }
-
-    .eh-events-card.is-linked:hover .eh-events-image {
-        transform: scale(1.04);
-    }
-
-    .eh-events-details {
-        display: flex;
-        flex: 1 1 auto;
-        align-items: flex-start;
-        gap: 32px;
-        min-width: 0;
-    }
-
-    // Date chip — Mist, H3 teal day, Body S month.
-    .eh-events-date {
-        display: flex;
-        flex: 0 0 110px;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        padding: 16px 20px;
-        background: var(--color-mist);
-        text-align: center;
-    }
-
-    .eh-events-day {
-        font-family: var(--font-heading);
-        font-size: 42px;
-        font-weight: 400;
-        line-height: 1.2;
-        letter-spacing: -0.84px;
-        color: var(--color-teal);
-    }
-
-    .eh-events-month {
-        font-family: var(--font-body);
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.6;
-        white-space: nowrap;
-        color: var(--color-ink);
-    }
-
-    .eh-events-content {
-        display: flex;
-        flex: 1 1 auto;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        min-width: 0;
-        overflow-wrap: break-word;
-    }
-
-    // Labels/S — teal.
-    .eh-events-type {
-        margin: 0;
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 400;
-        line-height: 1.2;
-        letter-spacing: 0.12px;
-        text-transform: uppercase;
-        color: var(--color-teal);
-    }
-
-    // Lead Text — 24 / 120% / -2%.
-    .eh-events-title {
-        margin: 0;
-        font-family: var(--font-heading);
-        font-size: 24px;
-        font-weight: 400;
-        line-height: 1.2;
-        letter-spacing: -0.48px;
-        color: var(--color-ink);
-        transition: color var(--transition);
-    }
-
-    // Stretched link: the title link covers the whole card.
-    .eh-events-link {
-        color: inherit;
-        text-decoration: none;
-
-        &::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 1;
-        }
-
-        &:focus-visible {
-            outline: none;
-
-            &::after {
-                outline: 2px solid var(--color-cyan);
-                outline-offset: -2px;
-            }
-        }
-    }
-
-    .eh-events-card.is-linked:hover .eh-events-title {
-        color: var(--color-teal);
-    }
-
-    // Venue · format — Body S, Dark 60.
-    .eh-events-meta {
-        margin: 0;
-        font-family: var(--font-body);
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.6;
-        color: var(--color-muted);
-    }
-
-    // "VIEW DETAILS ⟶" — Mono 14 / 22, 12px top + bottom padding.
-    .eh-events-more.link-arrow {
-        min-height: 0;
-        padding: 12px 0;
-        font-size: 14px;
-        line-height: 22px;
-    }
-
-    .eh-events-card.is-linked:hover .eh-events-more {
-        span {
-            text-decoration-color: currentColor;
-        }
-
-        .link-arrow-icon {
-            transform: translateX(4px);
-        }
     }
 
     .eh-events-empty {
@@ -352,27 +186,27 @@
     // ---------- Responsive ----------
 
     // Small desktops (two narrower columns): tighter card, smaller image.
-    @media (max-width: 1700px) {
+    @media (min-width: 1200px) and (max-width: 1700px) {
         .eh-events-card,
-        .eh-events-details {
+        .eh-events-card .eh-events-details {
             gap: 24px;
         }
 
-        .eh-events-date {
+        .eh-events-card .eh-events-date {
             flex-basis: 92px;
             padding: 14px 12px;
         }
 
-        .eh-events-day {
+        .eh-events-card .eh-events-day {
             font-size: 36px;
         }
 
-        .eh-events-title {
+        .eh-events-card .eh-events-title {
             font-size: 22px;
             letter-spacing: -0.3px;
         }
 
-        .eh-events-media {
+        .eh-events-card .eh-events-media {
             flex-basis: clamp(150px, 30%, 260px);
         }
     }
@@ -382,25 +216,6 @@
             gap: 56px;
             padding-top: 120px;
             padding-bottom: 120px;
-        }
-
-        .eh-events-card,
-        .eh-events-details {
-            gap: 24px;
-        }
-
-        .eh-events-date {
-            flex-basis: 92px;
-            padding: 14px 12px;
-        }
-
-        .eh-events-day {
-            font-size: 36px;
-        }
-
-        .eh-events-title {
-            font-size: 22px;
-            letter-spacing: -0.3px;
         }
     }
 
@@ -415,19 +230,6 @@
         .eh-events-list {
             grid-template-columns: minmax(0, 1fr);
         }
-
-        .eh-events-date {
-            flex-basis: 110px;
-            padding: 16px 20px;
-        }
-
-        .eh-events-day {
-            font-size: 42px;
-        }
-
-        .eh-events-media {
-            flex-basis: 260px;
-        }
     }
 
     // Tablet: pills wrap under the tabs.
@@ -438,10 +240,12 @@
             padding-bottom: 80px;
         }
 
+        // No line under the type pills (stacked layout).
         .eh-events-controls {
             flex-direction: column;
             align-items: stretch;
             gap: 0;
+            border-bottom: 0;
         }
 
         .eh-events-filters {
@@ -450,13 +254,9 @@
             padding: 16px 0;
             border-top: 1px solid var(--color-border);
         }
-
-        .eh-events-media {
-            flex-basis: 200px;
-        }
     }
 
-    // Mobile (Home events mobile 439:2100): stacked cards, image on top.
+    // Mobile (Home events mobile 439:2100): stacked cards (card.scss).
     @include breakpoint-max(md) {
         .eh-events-inner {
             gap: 32px;
@@ -496,72 +296,10 @@
         .eh-events-list {
             gap: 12px;
         }
-
-        .eh-events-card {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 16px;
-            padding: 16px 16px 20px;
-            border: 0;
-        }
-
-        .eh-events-media {
-            order: 0;
-            flex: none;
-            width: 100%;
-            max-height: 260px;
-            aspect-ratio: 296 / 180;
-        }
-
-        .eh-events-details {
-            gap: 16px;
-        }
-
-        .eh-events-date {
-            flex-basis: 72px;
-            gap: 2px;
-            padding: 10px 8px;
-        }
-
-        .eh-events-day {
-            font-size: 28px;
-            letter-spacing: -0.56px;
-        }
-
-        .eh-events-month {
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .eh-events-content {
-            gap: 8px;
-        }
-
-        .eh-events-title {
-            font-size: 20px;
-            line-height: 1.25;
-            letter-spacing: -0.4px;
-        }
-
-        .eh-events-meta {
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        // Home mobile hides the link; the whole card stays tappable.
-        .eh-events-more {
-            display: none !important;
-        }
-
-        .eh-events-more.eh-events-link {
-            display: inline-flex !important;
-        }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .eh-events-image,
-        .eh-events-tab::after,
-        .eh-events-more .link-arrow-icon {
+        .eh-events-tab::after {
             transition: none;
         }
     }

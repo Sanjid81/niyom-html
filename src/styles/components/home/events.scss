@@ -359,14 +359,9 @@
             color: #5D6B73; // Figma mobile meta colour.
         }
 
-        // Figma hides the link on mobile; the whole card stays tappable.
-        .home-events-more {
-            display: none !important;
-        }
-
-        // Keep the link reachable when it is the only link (no title).
-        .home-events-more.home-events-link {
-            display: inline-flex !important;
+        // "View details" shows on mobile too (the whole card stays tappable).
+        .home-events-more.link-arrow {
+            padding: 8px 0 0;
         }
     }
 

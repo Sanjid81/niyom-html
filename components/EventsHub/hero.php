@@ -80,7 +80,10 @@ if ($eyebrow === '' && !$has_copy && !$image) {
                                                 <?php endif; ?>
                                             </span>
                                             <?php if ($link['link'] !== '') : ?>
-                                                <span class="eh-hero-link-arrow" aria-hidden="true">→</span>
+                                                <span class="eh-hero-link-arrow" aria-hidden="true"><svg width="21" height="18" viewBox="0 0 21 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.554 17.8182L10.0227 16.3068L16.3267 10.0028H0V7.81533H16.3267L10.0227 1.53124L11.554 -5.72205e-06L20.4631 8.90909L11.554 17.8182Z" fill="#087A80"/>
+</svg>
+</span>
                                             <?php endif; ?>
                                         <?php echo $link['link'] !== '' ? '</a>' : '</div>'; ?>
                                     </li>

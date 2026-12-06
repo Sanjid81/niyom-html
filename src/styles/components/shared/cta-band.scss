@@ -3,7 +3,7 @@
 // Research Teal band: network image under a 90% teal layer. 140px
 // top/bottom; label (white 70%) + white H2 (1000px) left; buttons in a
 // column at the bottom right, 80px gap. Inverse (white) + inverse-outline.
-// No mobile frame in Figma: mobile stacks with full-width buttons.
+// No mobile frame in Figma: mobile stacks the buttons at one shared width.
 // Markup: components/Shared/cta-band.php
 // =====================================================================
 
@@ -30,6 +30,16 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+    }
+
+    // Network animation (home-expertise.js draws it), over the teal layer.
+    .shared-cta-band-network {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
     }
 
     .shared-cta-band-inner {
@@ -104,9 +114,17 @@
             width: 100%;
         }
 
+        // Stacked (one under the other), both as wide as the longer button.
         .shared-cta-band-buttons {
-            flex-direction: row;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        .shared-cta-band-button {
+            width: 100%;
         }
     }
 
@@ -128,15 +146,12 @@
         }
     }
 
-    @include breakpoint-max(sm) {
-        .shared-cta-band-buttons {
-            flex-direction: column;
-            align-self: stretch;
-            gap: 12px;
-        }
-
+    // Phones: a long label wraps instead of overflowing.
+    @include breakpoint-max(md) {
         .shared-cta-band-button {
-            width: 100%;
+            gap: 16px;
+            text-align: left;
+            white-space: normal; // A long label wraps on narrow phones.
         }
     }
 }

@@ -38,6 +38,24 @@ export default function initHeader() {
       }
     });
 
+    // Any link in the panel closes it. Needed for same-page links such as
+    // "/#contact": the page scrolls under the open panel otherwise.
+    panel.addEventListener("click", (event) => {
+      if (event.target.closest("a[href]")) setOpen(false);
+    });
+
+    // Keep the panel right under the header while open (the admin bar
+    // scrolls away on small screens, so the header bottom moves).
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (panel.classList.contains("is-open")) {
+          panel.style.setProperty("--header-bottom", `${Math.max(0, header.getBoundingClientRect().bottom)}px`);
+        }
+      },
+      { passive: true },
+    );
+
     // Close when the screen grows to desktop.
     mobile.addEventListener("change", (event) => {
       if (!event.matches) setOpen(false);

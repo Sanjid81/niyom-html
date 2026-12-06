@@ -5,8 +5,8 @@
  * Styles: src/styles/components/expertise/publications.scss
  *
  * Label + H2; bordered cards two per row: type label, title, citation line
- * and a "View publication ⟶" link. Without a link the label is shown as
- * plain text (placeholder content). Each part prints only when it has content.
+ * and a "View publication ⟶" link to the uploaded file or URL (new tab).
+ * Without either the label is shown as plain text (placeholder content). Each part prints only when it has content.
  *
  * @package niyom
  */
@@ -23,9 +23,9 @@ foreach ((array) ($args['publications_items'] ?? []) as $row) {
         'type'      => trim((string) ($row['type'] ?? '')),
         'title'     => niyom_inline_text($row['title'] ?? ''),
         'meta'      => niyom_inline_text($row['meta'] ?? ''),
-        'link'      => trim((string) ($row['link'] ?? '')),
+        // Uploaded file first, then the URL. Both open in a new tab.
+        'link'      => trim((string) ($row['file'] ?? '')) ?: trim((string) ($row['link'] ?? '')),
         'link_text' => trim((string) ($row['link_text'] ?? '')),
-        'new_tab'   => !empty($row['new_tab']),
     ];
 
     if ($card['type'] !== '' || $card['title'] || $card['meta']) {
@@ -71,7 +71,7 @@ if ($eyebrow === '' && !$heading && !$cards) {
 
                         <?php if ($card['link_text'] !== '') : ?>
                             <?php if ($card['link'] !== '') : ?>
-                                <a class="link-arrow ex-publications-link" <?php echo niyom_link_attrs($card['link'], $card['new_tab']); ?>>
+                                <a class="link-arrow ex-publications-link" <?php echo niyom_link_attrs($card['link'], true); ?>>
                             <?php else : ?>
                                 <span class="link-arrow ex-publications-link is-static">
                             <?php endif; ?>

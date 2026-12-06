@@ -44,8 +44,14 @@ $social = array_filter((array) niyom_option('niyom_footer_social_links'), functi
     return trim($item['url'] ?? '') !== '' && (!empty($item['icon']) || trim($item['label'] ?? '') !== '');
 });
 
+// Contact details under the logo (Theme Options › Footer › Contact).
+$address  = trim((string) niyom_option('niyom_footer_address'));
+$email    = trim((string) niyom_option('niyom_footer_email'));
+$phone    = trim((string) niyom_option('niyom_footer_phone'));
+$has_info = $address !== '' || $email !== '' || $phone !== '';
+
 $logo       = niyom_logo('footer');
-$has_top    = $logo || $columns;
+$has_top    = $logo || $has_info || $columns;
 $has_bottom = $copyright !== '' || $has_credit || $social;
 ?>
     </main><!-- #main -->
@@ -56,7 +62,30 @@ $has_bottom = $copyright !== '' || $has_credit || $social;
 
                 <?php if ($has_top) : ?>
                     <div class="site-footer-top">
-                        <?php echo $logo; // Escaped in niyom_logo(). ?>
+                        <?php if ($logo || $has_info) : ?>
+                            <div class="site-footer-brand">
+                                <?php echo $logo; // Escaped in niyom_logo(). ?>
+
+                                <?php if ($has_info) : ?>
+                                    <div class="site-footer-info">
+                                        <?php if ($address !== '') : ?>
+                                            <address class="site-footer-address"><?php echo nl2br(esc_html($address)); ?></address>
+                                        <?php endif; ?>
+
+                                        <?php if ($email !== '' || $phone !== '') : ?>
+                                            <ul class="site-footer-contact">
+                                                <?php if ($email !== '') : ?>
+                                                    <li><a href="<?php echo esc_url('mailto:' . antispambot($email)); ?>"><?php echo esc_html(antispambot($email)); ?></a></li>
+                                                <?php endif; ?>
+                                                <?php if ($phone !== '') : ?>
+                                                    <li><a href="<?php echo esc_url('tel:' . preg_replace('/[^0-9+]/', '', $phone)); ?>"><?php echo esc_html($phone); ?></a></li>
+                                                <?php endif; ?>
+                                            </ul>
+                                        <?php endif; ?>
+                                    </div>
+                                <?php endif; ?>
+                            </div>
+                        <?php endif; ?>
 
                         <?php if ($columns) : ?>
                             <div class="site-footer-columns<?php echo count($columns) === 3 ? ' site-footer-columns--figma' : ''; ?>"

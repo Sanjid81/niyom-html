@@ -92,7 +92,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'hero_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
-                ->set_help_text(__('Wide image under the text, shown 1680 × 620 on desktop (cropped to fit). Use at least 2000 px wide.', 'niyom')),
+                ->set_help_text(__('Size: 1665 × 614 px', 'niyom')),
 
             Field::make('text', 'hero_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('Glowing network of connected molecular nodes on a dark blue background')
@@ -432,13 +432,14 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('textarea', 'meta', __('Citation line', 'niyom'))
                         ->set_rows(2)
                         ->set_help_text(__('Authors · venue · year · DOI. Links, <strong> and <em> are allowed.', 'niyom')),
-                    Field::make('text', 'link', __('Link', 'niyom'))
-                        ->set_width(40)
-                        ->set_help_text(__('E.g. the DOI or repository URL. Without a link the label below is shown as plain text.', 'niyom')),
-                    Field::make('text', 'link_text', __('Link Text', 'niyom'))
-                        ->set_width(40),
-                    Field::make('checkbox', 'new_tab', __('Open in new tab', 'niyom'))
-                        ->set_width(20),
+                    Field::make('file', 'file', __('File (PDF, image or any file)', 'niyom'))
+                        ->set_value_type('url')
+                        ->set_width(50)
+                        ->set_help_text(__('Upload or pick a file. It opens in a new tab. A file is used before the Link below.', 'niyom')),
+                    Field::make('text', 'link', __('Link (URL)', 'niyom'))
+                        ->set_width(50)
+                        ->set_help_text(__('Any URL: DOI, PDF, image, repository … Opens in a new tab. Without a file or link the label below is shown as plain text.', 'niyom')),
+                    Field::make('text', 'link_text', __('Link Text', 'niyom')),
                 ])
                 ->set_header_template('<%- $_index + 1 %>')
                 ->set_default_value([
@@ -552,7 +553,12 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'cta_band_image', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
-                ->set_help_text(__('Faint pattern under the teal colour. Use about 2000 px wide. Leave empty for plain teal.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 430 px', 'niyom')),
+
+            Field::make('checkbox', 'cta_band_network', __('Show network animation', 'niyom'))
+                ->set_option_value('yes')
+                ->set_default_value('yes')
+                ->set_help_text(__('Moving dots and lines in the background that react to the mouse (same as the Home Expertise section). Untick to hide.', 'niyom')),
 
             // ---------- Primary button (white) ----------
             Field::make('separator', 'cta_band_sep_primary', __('Primary Button (white)', 'niyom')),

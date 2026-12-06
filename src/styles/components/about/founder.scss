@@ -13,15 +13,24 @@
         padding: 140px var(--container-padding);
     }
 
-    // ---------- Portrait: 680 × 820, Mist behind the image ----------
+    // ---------- Portrait: 680 × 595 (Figma), Mist behind the image ----------
 
+    // At least the Figma shape (680 × 595); when the text column is taller
+    // (smaller desktops) the portrait grows to the same height, so both
+    // columns end together.
     .about-founder-media {
         position: relative;
         flex: 0 0 40.476%; // 680 / 1680
+        align-self: stretch;
         margin: 0;
-        aspect-ratio: 680 / 820;
         overflow: hidden;
         background: var(--color-mist);
+
+        &::before {
+            content: "";
+            display: block;
+            padding-top: 87.5%; // 595 / 680
+        }
     }
 
     .about-founder-image {
@@ -32,7 +41,7 @@
         object-fit: cover;
     }
 
-    // ---------- Text column (starts 40px below the portrait top) ----------
+    // ---------- Text column (top aligned with the portrait, Figma) ----------
 
     .about-founder-content {
         display: flex;
@@ -41,7 +50,6 @@
         align-items: flex-start;
         gap: 40px;
         min-width: 0;
-        padding-top: 40px;
     }
 
     &--no-image .about-founder-content {
@@ -148,10 +156,6 @@
             gap: 80px;
         }
 
-        .about-founder-content {
-            padding-top: 24px;
-        }
-
         .about-founder-label {
             flex-basis: 180px;
         }
@@ -170,7 +174,6 @@
 
         .about-founder-content {
             gap: 32px;
-            padding-top: 0;
         }
 
         .about-founder-name {
@@ -233,7 +236,6 @@
         .about-founder-media {
             flex: none;
             width: 100%;
-            aspect-ratio: 4 / 3;
         }
 
         .about-founder-image {
@@ -291,10 +293,30 @@
         }
     }
 
-    // Phones: Figma portrait ratio.
-    @include breakpoint-max(sm) {
+    // Tablet + mobile (1024px and down): portrait on top (Figma shape, at most
+    // 680 wide), text below; headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .about-founder-inner {
+            flex-direction: column;
+            gap: 40px;
+        }
+
         .about-founder-media {
-            aspect-ratio: 680 / 820;
+            flex: none;
+            align-self: flex-start;
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .about-founder-content {
+            flex: none;
+            width: 100%;
+        }
+
+        .about-founder-name {
+            font-size: 24px;
+            line-height: 1.25;
+            letter-spacing: -0.12px;
         }
     }
 }

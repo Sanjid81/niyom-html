@@ -226,7 +226,12 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'newsletter_image', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/home/expertise-bg.jpg')
-                ->set_help_text(__('Faint pattern under the teal colour.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 430 px', 'niyom')),
+
+            Field::make('checkbox', 'newsletter_network', __('Show network animation', 'niyom'))
+                ->set_option_value('yes')
+                ->set_default_value('yes')
+                ->set_help_text(__('Moving dots and lines in the background that react to the mouse (same as the Home Expertise section). Untick to hide.', 'niyom')),
 
             Field::make('text', 'newsletter_form', __('Form Shortcode', 'niyom'))
                 ->set_default_value('[contact-form-7 title="Newsletter"]')

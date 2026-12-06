@@ -783,7 +783,7 @@ $wwu-arrow-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 
         .wwu-submit {
             justify-content: space-between;
-            width: 100%;
+            width: 100%; // Full width under the fields.
             min-height: 40px;
             padding: 8px 24px;
             font-size: 14px;

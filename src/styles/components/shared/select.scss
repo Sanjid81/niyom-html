@@ -1,0 +1,175 @@
+// =====================================================================
+// Custom dropdown for the form selects (Work With Us enquiry + Home
+// contact). The button looks like the other fields (underline, 16px text,
+// arrow at right); the list opens as a white panel under it.
+// Script: src/scripts/components/select-dropdown.js
+// =====================================================================
+
+$niyom-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 4.16667V15.8333M15.8333 10L10 15.8333L4.16667 10' stroke='%230B3A53' stroke-opacity='0.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$niyom-select-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3 8.5L6.5 12L13 4.5' stroke='%23087A80' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+.niyom-select {
+    position: relative;
+    width: 100%;
+
+    // The real select stays in the form (keeps the value), hidden.
+    .niyom-select-native {
+        position: absolute;
+        inset: auto 0 0;
+        width: 100%;
+        height: 1px;
+        padding: 0;
+        border: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    // ---------- Button (looks like the text fields) ----------
+
+    .niyom-select-button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 50px;
+        padding: 14px 36px 14px 0;
+        border: 0;
+        border-bottom: 1px solid var(--color-border);
+        border-radius: 0;
+        background: $niyom-select-arrow no-repeat right 0 center / 20px 20px;
+        font-family: var(--font-body);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 22px;
+        color: var(--color-ink);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color var(--transition);
+
+        &:hover {
+            border-bottom-color: rgba(11, 58, 83, 0.3);
+        }
+
+        &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
+            border-bottom-color: var(--color-primary);
+            box-shadow: 0 1px 0 0 var(--color-primary);
+        }
+
+        &.is-placeholder {
+            color: rgba(11, 58, 83, 0.48);
+        }
+
+        &.is-invalid {
+            border-bottom-color: var(--color-error);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .niyom-select-value {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    // ---------- Option list ----------
+
+    .niyom-select-list {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        right: 0;
+        z-index: 20;
+        max-height: 288px;
+        margin: 0;
+        padding: 6px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        list-style: none;
+        border: 1px solid var(--color-border);
+        background: var(--color-white);
+        box-shadow: 0 16px 40px rgba(11, 58, 83, 0.12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &.is-open {
+        .niyom-select-button {
+            border-bottom-color: var(--color-primary);
+            background-image: $niyom-select-arrow;
+        }
+
+        .niyom-select-list {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+        }
+    }
+
+    // Not enough room below: open upwards.
+    &.is-up .niyom-select-list {
+        top: auto;
+        bottom: calc(100% + 6px);
+        transform: translateY(6px);
+    }
+
+    &.is-up.is-open .niyom-select-list {
+        transform: none;
+    }
+
+    .niyom-select-option {
+        position: relative;
+        padding: 11px 40px 11px 14px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        line-height: 1.4;
+        color: var(--color-ink);
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &.is-placeholder {
+            color: var(--color-muted);
+        }
+
+        &.is-active {
+            background: var(--color-mist);
+        }
+
+        &[aria-selected="true"]:not(.is-placeholder) {
+            color: var(--color-primary);
+            background-image: $niyom-select-check;
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px 16px;
+        }
+
+        &[aria-disabled="true"] {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    }
+
+    @include breakpoint-max(md) {
+        .niyom-select-list {
+            max-height: 240px;
+        }
+
+        .niyom-select-option {
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+    }
+}

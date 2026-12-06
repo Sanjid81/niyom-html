@@ -101,14 +101,16 @@
         }
     }
 
-    // Small phones: buttons stack full width (Figma mobile buttons are full width).
+    // Small phones: buttons stack, centred, at a fixed width (max 320px).
     @include breakpoint-max(sm) {
         .about-cta-buttons {
-            flex-direction: column;
-            align-items: stretch;
+            // Stacked, both as wide as the wider button.
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 12px;
-            width: 100%;
-            margin-top: 8px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 8px auto 0;
         }
 
         .about-cta-button {

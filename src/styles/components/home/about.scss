@@ -93,7 +93,7 @@
 
         .home-about-text {
             max-width: 900px;
-            font-size: 36px;
+            font-size: 32px;
             letter-spacing: -0.7px;
         }
     }
@@ -106,7 +106,7 @@
         }
 
         .home-about-text {
-            font-size: 32px;
+            font-size: 28px;
             letter-spacing: -0.5px;
         }
     }
@@ -142,6 +142,15 @@
             &--mobile {
                 display: block;
             }
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .home-about-text {
+            font-size: 24px;
+            line-height: 1.3;
+            letter-spacing: -0.24px;
         }
     }
 }

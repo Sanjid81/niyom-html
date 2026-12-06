@@ -57,7 +57,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'hero_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/about/hero-molecular-network.jpg')
-                ->set_help_text(__('Wide image under the text, shown 1680 × 620 on desktop (cropped to fit). Use at least 2000 px wide.', 'niyom')),
+                ->set_help_text(__('Size: 1665 × 614 px', 'niyom')),
 
             Field::make('text', 'hero_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('Abstract molecular network')
@@ -182,7 +182,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'founder_image', __('Portrait', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/about/founder-portrait.jpg')
-                ->set_help_text(__('Shown 680 × 820 on desktop (cropped to fit). Use about 1360 × 1640 px. The default is a plain placeholder.', 'niyom')),
+                ->set_help_text(__('Size: 680 × 595 px', 'niyom')),
 
             Field::make('text', 'founder_image_alt', __('Portrait Alt Text', 'niyom'))
                 ->set_help_text(__('e.g. "Portrait of Dr Jane Doe". Leave empty while the placeholder is used.', 'niyom')),
@@ -375,7 +375,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'integrity_bg', __('Background Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/about/integrity-bg.jpg')
-                ->set_help_text(__('Shown very faintly (4%) over the Deep Ink colour. Wide image, about 2000 × 1150 px.', 'niyom')),
+                ->set_help_text(__('Size: 1920 × 852 px', 'niyom')),
 
             // ---------- Intro ----------
             Field::make('separator', 'integrity_sep_intro', __('Intro', 'niyom')),
@@ -516,8 +516,11 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'work_download_icon', __('Download Icon', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/icons/work-download.svg')
-                ->set_help_text(__('24 × 24. SVG recommended: it takes the link colour.', 'niyom')),
+                ->set_help_text(__('Size: 24 × 24 px', 'niyom')),
 
+            Field::make('text', 'work_empty_message', __('Message When No File', 'niyom'))
+                ->set_default_value('The file is empty. It will be available soon.')
+                ->set_help_text(__('Shown in an alert when Download is clicked on a row without a file.', 'niyom')),
             Field::make('complex', 'work_rows', __('Rows', 'niyom'))
                 ->set_layout('tabbed-horizontal')
                 ->set_collapsed(false)
@@ -534,10 +537,10 @@ add_action('carbon_fields_register_fields', function () {
                     Field::make('textarea', 'title', __('Title', 'niyom'))
                         ->set_rows(2),
 
-                    Field::make('file', 'file', __('Download File', 'niyom'))
+                    Field::make('file', 'file', __('Download File (PDF)', 'niyom'))
                         ->set_value_type('url')
                         ->set_width(50)
-                        ->set_help_text(__('No file = the label shows but is not clickable.', 'niyom')),
+                        ->set_help_text(__('Upload or pick the article PDF (any file works, e.g. a ZIP). Visitors download it from the Download button. No file = Download shows the \"Message When No File\" alert.', 'niyom')),
                     Field::make('text', 'download_label', __('Download Label', 'niyom'))
                         ->set_default_value('Download')
                         ->set_width(50)
@@ -618,7 +621,7 @@ add_action('carbon_fields_register_fields', function () {
             Field::make('image', 'roots_image', __('Image', 'niyom'))
                 ->set_value_type('url')
                 ->set_default_value(NIYOM_URI . '/assets/images/about/roots-global-network.jpg')
-                ->set_help_text(__('Shown at 800 × 640 (cropped to fit). Use at least 1600 px wide.', 'niyom')),
+                ->set_help_text(__('Size: 792 × 634 px', 'niyom')),
 
             Field::make('text', 'roots_image_alt', __('Image Alt Text', 'niyom'))
                 ->set_default_value('Global research network')
@@ -734,12 +737,11 @@ add_action('carbon_fields_register_fields', function () {
             // ---------- Secondary button (outline) ----------
             Field::make('separator', 'cta_sep_secondary', __('Secondary Button', 'niyom')),
 
+            // Empty by default (removed from the design); fill both to show it.
             Field::make('text', 'cta_secondary_text', __('Button Text', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('Book a consultation'),
+                ->set_width(40),
             Field::make('text', 'cta_secondary_link', __('Button Link', 'niyom'))
-                ->set_width(40)
-                ->set_default_value('/work-with-us/'),
+                ->set_width(40),
             Field::make('checkbox', 'cta_secondary_new_tab', __('Open in new tab', 'niyom'))
                 ->set_width(20),
         ])

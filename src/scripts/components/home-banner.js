@@ -54,14 +54,20 @@ function setupBanner(root) {
   const swiper = new Swiper(sliderEl, {
     modules: [A11y, Autoplay, EffectFade, Keyboard],
     effect: "fade",
-    fadeEffect: { crossFade: true },
+    // The new slide fades in over the old one; the images themselves fade
+    // one after the other (banner.scss), so two images never show at once.
+    fadeEffect: { crossFade: false },
     speed: reduced ? 0 : 1200,
     rewind: true,
+    // Mouse drag / touch swipe on the slide changes it. A drag that starts on
+    // the title or text selects the text instead (noSwipingSelector).
     grabCursor: true,
+    noSwiping: true,
+    noSwipingSelector: ".home-banner-title, .home-banner-text",
     keyboard: { enabled: true, onlyInViewport: true },
     a11y: { enabled: true, slideRole: "tabpanel" },
     autoplay: wantsAutoplay
-      ? { delay, disableOnInteraction: false, pauseOnMouseEnter: true }
+      ? { delay, disableOnInteraction: false, pauseOnMouseEnter: false }
       : false,
     on: {
       init(s) {
@@ -97,6 +103,17 @@ function setupBanner(root) {
       swiper.slideTo(next);
     });
   });
+
+  // Load and decode the other slide images once the page has loaded, so a
+  // slide never fades in while its image is still loading (no stutter).
+  const warmImages = () => {
+    root.querySelectorAll(".home-banner-image").forEach((img) => {
+      img.loading = "eager";
+      if (img.decode) img.decode().catch(() => {});
+    });
+  };
+  if (document.readyState === "complete") warmImages();
+  else window.addEventListener("load", warmImages, { once: true });
 
   // Pause while a keyboard user is inside the banner.
   if (wantsAutoplay) {

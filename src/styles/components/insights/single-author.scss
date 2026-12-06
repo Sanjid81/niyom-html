@@ -130,6 +130,12 @@
             padding: 56px 16px;
         }
 
+        // Stacked: the desktop 692px basis would become a 692px height.
+        .article-author-body {
+            flex: none;
+            width: 100%;
+        }
+
         .article-author-photo {
             flex-basis: 96px;
             width: 96px;
@@ -138,6 +144,15 @@
 
         .article-author-name {
             font-size: 24px;
+            letter-spacing: -0.12px;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .article-author-name {
+            font-size: 24px;
+            line-height: 1.25;
             letter-spacing: -0.12px;
         }
     }

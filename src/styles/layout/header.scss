@@ -30,11 +30,13 @@
     }
 
     &--footer {
-        // Fixed 173 × 64 on every device.
+        // 64px tall on every device; width follows the uploaded image (up to
+        // 260px), pinned to the left so it lines up with the text below.
         .brand-mark {
-            width: 173px;
+            width: auto;
             height: 64px;
-            max-width: none;
+            max-width: 260px;
+            object-position: left center;
         }
 
         .brand-text {

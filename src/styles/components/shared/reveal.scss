@@ -1,0 +1,18 @@
+// Soft scroll reveal (src/scripts/components/scroll-reveal.js).
+// JS adds .reveal only to blocks below the fold; .is-revealed shows them.
+
+$reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+.reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+        opacity 0.8s $reveal-ease var(--reveal-delay, 0s),
+        transform 1s $reveal-ease var(--reveal-delay, 0s);
+    will-change: opacity, transform;
+
+    &.is-revealed {
+        opacity: 1;
+        transform: none;
+    }
+}

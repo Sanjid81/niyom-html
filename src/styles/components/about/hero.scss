@@ -150,7 +150,7 @@
         }
 
         .about-hero-title {
-            font-size: 48px;
+            font-size: 44px;
             line-height: 1.05;
             letter-spacing: -1.6px;
         }
@@ -182,7 +182,7 @@
         .about-hero-title {
             flex: none;
             max-width: 777px;
-            font-size: 44px;
+            font-size: 38px;
             letter-spacing: -1.2px;
         }
 
@@ -223,7 +223,7 @@
         // Mobile H1 — 40 / 105% / -1%; one flowing text, no forced breaks.
         .about-hero-title {
             max-width: none;
-            font-size: 40px;
+            font-size: 36px;
             line-height: 1.05;
             letter-spacing: -0.4px;
 
@@ -253,11 +253,15 @@
             aspect-ratio: 328 / 220;
         }
 
-        // Mobile buttons: full width, stacked (Home mobile pattern).
+        // Mobile buttons: stacked, each as wide as its text.
         .about-hero-buttons {
-            flex-direction: column;
-            align-self: stretch;
+            // Stacked, both as wide as the wider button.
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
             gap: 12px;
+            width: fit-content;
+            max-width: 100%;
+            align-self: flex-start;
         }
 
         .about-hero-button {
@@ -268,6 +272,15 @@
         .about-hero-title {
             font-size: 36px;
             letter-spacing: -0.36px;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .about-hero-title {
+            font-size: 36px;
+            line-height: 1.05;
+            letter-spacing: -0.4px;
         }
     }
 }

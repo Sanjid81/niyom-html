@@ -303,7 +303,7 @@ $services-list-muted: rgba(11, 58, 83, 0.75); // Figma service text (#0B3A53 at 
         }
 
         .services-list-heading {
-            font-size: 42px;
+            font-size: 36px;
             line-height: 1.1;
             letter-spacing: -0.6px;
         }
@@ -410,6 +410,21 @@ $services-list-muted: rgba(11, 58, 83, 0.75); // Figma service text (#0B3A53 at 
 
         .services-list-media {
             aspect-ratio: 328 / 240;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .services-list-heading {
+            font-size: 34px;
+            line-height: 1.15;
+            letter-spacing: -0.34px;
+        }
+
+        .services-list-title {
+            font-size: 28px;
+            line-height: 1.2;
+            letter-spacing: -0.14px;
         }
     }
 }

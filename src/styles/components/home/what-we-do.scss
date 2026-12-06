@@ -166,8 +166,11 @@ $wwd-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
         color: var(--color-ink-80);
     }
 
+    // Sits after the text panel (outside the mobile accordion); the panel's
+    // flex: 1 keeps it at the bottom of the card.
     .home-what-we-do-link {
         align-self: flex-start;
+        margin-top: 32px;
     }
 
     .home-what-we-do-media {
@@ -402,6 +405,7 @@ $wwd-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
         .home-what-we-do-link {
             min-height: 40px;
+            margin-top: 16px;
         }
 
         // Accordion (set by JS, so without JS every item stays open).
@@ -447,6 +451,21 @@ $wwd-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
         &.is-accordion .home-what-we-do-body-inner,
         &.is-accordion .home-what-we-do-item:not(.is-open) .home-what-we-do-body-inner {
             transition: none;
+        }
+    }
+
+    // Tablet + mobile (1024px and down): headings at their mobile size.
+    @include breakpoint-max(tablet) {
+        .home-what-we-do-title {
+            font-size: 34px;
+            line-height: 1.15;
+            letter-spacing: -0.34px;
+        }
+
+        .home-what-we-do-item-title {
+            font-size: 24px;
+            line-height: 1.25;
+            letter-spacing: -0.12px;
         }
     }
 }

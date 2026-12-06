@@ -218,7 +218,7 @@ $steps-border-mobile: rgba(11, 58, 83, 0.15); // Figma mobile divider.
                 "number body";
             align-items: start;
             gap: 8px 20px;
-            padding: 20px 0;
+            padding: 20px 16px; // Side space inside the white step (it sits on a tinted band on some pages).
             border: 0;
             border-top: 1px solid $steps-border-mobile;
         }
